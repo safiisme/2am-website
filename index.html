@@ -576,20 +576,27 @@ if (fine) {
   });
 }
 
-// form -> email via FormSubmit (shows "Submitted" immediately, sends in background)
+// form -> email via Web3Forms (shows "Submitted" immediately, sends in background)
 const form = document.getElementById('form'), done = document.getElementById('formdone');
 form.addEventListener('submit', e => {
   e.preventDefault();
   if (form._honey.value) return;
-  const f = new FormData(form), fd = new FormData();
-  Object.entries({
-    _subject: `New website enquiry — ${f.get('business')}`, _template: 'table', _captcha: 'false',
-    Name: f.get('name'), Email: f.get('email'), Business: f.get('business'), Type: f.get('type') || '-', Message: f.get('message') || '-'
-  }).forEach(([k, v]) => fd.append(k, v));
+  const f = new FormData(form);
+  const payload = {
+    access_key: '85a2f6fb-4a6d-40b0-a071-53b22dcb6cc0',
+    subject: `New website enquiry — ${f.get('business')}`,
+    from_name: '2AM website',
+    replyto: f.get('email'),
+    Name: f.get('name'), Email: f.get('email'), Business: f.get('business'),
+    'Type of business': f.get('type') || '-', Message: f.get('message') || '-'
+  };
   form.reset(); form.hidden = true; done.hidden = false;
-  done.querySelector('h3').textContent = `Thanks, ${f.get('name').split(' ')[0]}!`;
-  fetch('https://formsubmit.co/ajax/info.2amweb@gmail.com', { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd, keepalive: true })
-    .then(r => r.json().then(j => { if (!r.ok || String(j.success) === 'false') throw 0; }))
+  done.querySelector('h3').textContent = `Thanks, ${String(payload.Name).split(' ')[0]}!`;
+  fetch('https://api.web3forms.com/submit', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(payload), keepalive: true
+  })
+    .then(r => r.json().then(j => { if (!r.ok || !j.success) throw 0; }))
     .catch(() => {
       done.querySelector('p').innerHTML = 'Your message may not have gone through. Please email us at <a href="mailto:info.2amweb@gmail.com" style="text-decoration:underline">info.2amweb@gmail.com</a>.';
     });
