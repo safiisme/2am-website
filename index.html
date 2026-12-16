@@ -170,6 +170,14 @@ input:focus,textarea:focus,select:focus{border-color:var(--lilac);box-shadow:0 0
 textarea{min-height:120px;resize:vertical}
 select option{background:var(--bg2)}
 .form-note{font-size:.82rem;color:var(--muted)}
+.form-done{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;padding:30px;border:1px solid var(--line);border-radius:22px;background:rgba(7,6,26,.55);animation:pop .6s cubic-bezier(.2,.8,.2,1)}
+.form-done[hidden],form[hidden]{display:none}
+.contact-grid .form-done{grid-area:1/2}
+@media (max-width:980px){.contact-grid .form-done{grid-area:auto}}
+.form-done .tick{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;color:#fff;background:linear-gradient(135deg,var(--violet),#3b25b0);box-shadow:0 0 40px rgba(90,66,230,.7)}
+.form-done h3{font-size:1.7rem}
+.form-done p{color:var(--muted)}
+@keyframes pop{from{opacity:0;transform:scale(.92)}}
 
 footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:.88rem}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
@@ -362,8 +370,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           </select>
           <textarea name="message" placeholder="What do you need?"></textarea>
           <button class="btn magnetic" type="submit" style="align-self:flex-start">Send message →</button>
-          <span class="form-note" id="formnote">We usually reply within a day.</span>
+          <span class="form-note">We usually reply within a day.</span>
         </form>
+        <div class="form-done" id="formdone" hidden>
+          <div class="tick">✓</div>
+          <h3>Thanks!</h3>
+          <p>Your message has been submitted. We'll get back to you within a day.</p>
+          <button type="button" class="btn ghost small" id="another">Send another message</button>
+        </div>
       </div>
     </div>
   </div>
@@ -562,33 +576,25 @@ if (fine) {
   });
 }
 
-// form -> email via FormSubmit
-const form = document.getElementById('form'), note = document.getElementById('formnote'), sendBtn = form.querySelector('button[type=submit]');
-form.addEventListener('submit', async e => {
+// form -> email via FormSubmit (shows "Submitted" immediately, sends in background)
+const form = document.getElementById('form'), done = document.getElementById('formdone');
+form.addEventListener('submit', e => {
   e.preventDefault();
   if (form._honey.value) return;
-  const f = new FormData(form);
-  sendBtn.disabled = true; sendBtn.textContent = 'Sending…'; note.style.color = ''; note.textContent = 'This can take up to 20 seconds…';
-  try {
-    const fd = new FormData();
-    Object.entries({
-      _subject: `New website enquiry — ${f.get('business')}`, _template: 'table', _captcha: 'false',
-      Name: f.get('name'), Email: f.get('email'), Business: f.get('business'), Type: f.get('type') || '-', Message: f.get('message') || '-'
-    }).forEach(([k, v]) => fd.append(k, v));
-    const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 30000);
-    // FormData + Accept only = no CORS preflight, so it is one request instead of two
-    const r = await fetch('https://formsubmit.co/ajax/info.2amweb@gmail.com', { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd, signal: ctrl.signal });
-    clearTimeout(timer);
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok || j.success === 'false' || j.success === false) throw new Error(j.message || 'Failed');
-    form.reset(); sendBtn.textContent = 'Sent ✓';
-    note.textContent = "Thanks! We got your message and will reply soon.";
-    note.style.color = 'var(--lilac)';
-  } catch (err) {
-    sendBtn.textContent = 'Send message →';
-    note.innerHTML = 'Something went wrong. Please email us at <a href="mailto:info.2amweb@gmail.com" style="text-decoration:underline">info.2amweb@gmail.com</a>.';
-  } finally { setTimeout(() => { sendBtn.disabled = false; if (sendBtn.textContent === 'Sent ✓') sendBtn.textContent = 'Send message →'; }, 4000); }
+  const f = new FormData(form), fd = new FormData();
+  Object.entries({
+    _subject: `New website enquiry — ${f.get('business')}`, _template: 'table', _captcha: 'false',
+    Name: f.get('name'), Email: f.get('email'), Business: f.get('business'), Type: f.get('type') || '-', Message: f.get('message') || '-'
+  }).forEach(([k, v]) => fd.append(k, v));
+  form.reset(); form.hidden = true; done.hidden = false;
+  done.querySelector('h3').textContent = `Thanks, ${f.get('name').split(' ')[0]}!`;
+  fetch('https://formsubmit.co/ajax/info.2amweb@gmail.com', { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd, keepalive: true })
+    .then(r => r.json().then(j => { if (!r.ok || String(j.success) === 'false') throw 0; }))
+    .catch(() => {
+      done.querySelector('p').innerHTML = 'Your message may not have gone through. Please email us at <a href="mailto:info.2amweb@gmail.com" style="text-decoration:underline">info.2amweb@gmail.com</a>.';
+    });
 });
+document.getElementById('another').onclick = () => { done.hidden = true; form.hidden = false; };
 </script>
 </body>
 </html>
