@@ -568,15 +568,17 @@ form.addEventListener('submit', async e => {
   e.preventDefault();
   if (form._honey.value) return;
   const f = new FormData(form);
-  sendBtn.disabled = true; sendBtn.textContent = 'Sending…'; note.textContent = '';
+  sendBtn.disabled = true; sendBtn.textContent = 'Sending…'; note.style.color = ''; note.textContent = 'This can take up to 20 seconds…';
   try {
-    const r = await fetch('https://formsubmit.co/ajax/info.2amweb@gmail.com', {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        _subject: `New website enquiry — ${f.get('business')}`, _template: 'table',
-        Name: f.get('name'), Email: f.get('email'), Business: f.get('business'), Type: f.get('type') || '-', Message: f.get('message') || '-'
-      })
-    });
+    const fd = new FormData();
+    Object.entries({
+      _subject: `New website enquiry — ${f.get('business')}`, _template: 'table', _captcha: 'false',
+      Name: f.get('name'), Email: f.get('email'), Business: f.get('business'), Type: f.get('type') || '-', Message: f.get('message') || '-'
+    }).forEach(([k, v]) => fd.append(k, v));
+    const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 30000);
+    // FormData + Accept only = no CORS preflight, so it is one request instead of two
+    const r = await fetch('https://formsubmit.co/ajax/info.2amweb@gmail.com', { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd, signal: ctrl.signal });
+    clearTimeout(timer);
     const j = await r.json().catch(() => ({}));
     if (!r.ok || j.success === 'false' || j.success === false) throw new Error(j.message || 'Failed');
     form.reset(); sendBtn.textContent = 'Sent ✓';
