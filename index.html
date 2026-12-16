@@ -352,7 +352,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         </div>
         <form id="form">
           <input name="name" placeholder="Your name" required autocomplete="name">
+          <input name="email" type="email" placeholder="Your email" required autocomplete="email">
           <input name="business" placeholder="Business name" required>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
           <select name="type" aria-label="Type of business">
             <option value="">Type of business</option>
             <option>Café / Restaurant</option><option>Salon / Barber</option><option>Shop / Boutique</option>
@@ -360,7 +362,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           </select>
           <textarea name="message" placeholder="What do you need?"></textarea>
           <button class="btn magnetic" type="submit" style="align-self:flex-start">Send message →</button>
-          <span class="form-note">This opens your email app with your message ready to send.</span>
+          <span class="form-note" id="formnote">We usually reply within a day.</span>
         </form>
       </div>
     </div>
@@ -560,13 +562,30 @@ if (fine) {
   });
 }
 
-// form -> mailto
-document.getElementById('form').addEventListener('submit', e => {
+// form -> email via FormSubmit
+const form = document.getElementById('form'), note = document.getElementById('formnote'), sendBtn = form.querySelector('button[type=submit]');
+form.addEventListener('submit', async e => {
   e.preventDefault();
-  const f = new FormData(e.target);
-  const subject = `New website enquiry — ${f.get('business')}`;
-  const body = `Name: ${f.get('name')}\nBusiness: ${f.get('business')}\nType: ${f.get('type') || '-'}\n\n${f.get('message') || ''}`;
-  location.href = `mailto:info.2amweb@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  if (form._honey.value) return;
+  const f = new FormData(form);
+  sendBtn.disabled = true; sendBtn.textContent = 'Sending…'; note.textContent = '';
+  try {
+    const r = await fetch('https://formsubmit.co/ajax/info.2amweb@gmail.com', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: `New website enquiry — ${f.get('business')}`, _template: 'table',
+        Name: f.get('name'), Email: f.get('email'), Business: f.get('business'), Type: f.get('type') || '-', Message: f.get('message') || '-'
+      })
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || j.success === 'false' || j.success === false) throw new Error(j.message || 'Failed');
+    form.reset(); sendBtn.textContent = 'Sent ✓';
+    note.textContent = "Thanks! We got your message and will reply soon.";
+    note.style.color = 'var(--lilac)';
+  } catch (err) {
+    sendBtn.textContent = 'Send message →';
+    note.innerHTML = 'Something went wrong. Please email us at <a href="mailto:info.2amweb@gmail.com" style="text-decoration:underline">info.2amweb@gmail.com</a>.';
+  } finally { setTimeout(() => { sendBtn.disabled = false; if (sendBtn.textContent === 'Sent ✓') sendBtn.textContent = 'Send message →'; }, 4000); }
 });
 </script>
 </body>
