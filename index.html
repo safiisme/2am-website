@@ -189,6 +189,117 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .cursor-dot{position:fixed;top:0;left:0;width:5px;height:5px;border-radius:50%;background:#fff;pointer-events:none;z-index:201;transform:translate(-50%,-50%)}
 @media (hover:none){.cursor,.cursor-dot{display:none}}
 
+
+/* ===== intro loader ===== */
+#intro{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:#07061a url(assets/velvet.jpg) center/cover;}
+#intro::before{content:"";position:absolute;inset:0;background:rgba(7,6,26,.55)}
+#intro svg{position:relative;width:min(46vw,260px);height:auto;overflow:visible}
+#intro path{fill:transparent;stroke:#e4e4ec;stroke-width:3;stroke-dasharray:4200;stroke-dashoffset:4200}
+#intro .count{position:absolute;bottom:6vh;right:6vw;font-family:"Space Grotesk";font-size:clamp(2rem,6vw,4rem);color:rgba(228,228,236,.8);font-weight:600}
+#intro .tag{position:absolute;bottom:6vh;left:6vw;font-size:.78rem;letter-spacing:.25em;text-transform:uppercase;color:var(--lilac)}
+.no-intro #intro{display:none}
+
+/* split text */
+.hero-copy h1 em .split-word{background:linear-gradient(120deg,var(--lilac),#fff 50%,var(--lilac));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+.split-line{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.split-word{display:inline-block;will-change:transform}
+
+/* ===== work showcase ===== */
+#work{padding:130px 0 0;overflow:hidden}
+.work-pin{position:relative}
+.work-track{display:flex;gap:4vw;padding:20px 6vw 120px;width:max-content}
+.project{flex:none;width:min(78vw,980px);display:grid;grid-template-columns:1fr;gap:26px}
+.project-stage{position:relative;height:min(52vw,520px)}
+.laptop{position:absolute;left:0;top:0;width:86%;}
+.laptop .screen{position:relative;aspect-ratio:16/10;border-radius:14px 14px 4px 4px;background:#0c0c14;padding:1.2%;border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(0,0,0,.6) inset}
+.laptop .base{height:14px;margin:0 -6%;border-radius:0 0 16px 16px;background:linear-gradient(180deg,#3a3a46,#17171e);position:relative}
+.laptop .base::after{content:"";position:absolute;left:50%;top:0;width:16%;height:6px;transform:translateX(-50%);border-radius:0 0 8px 8px;background:#0c0c14}
+.phone{position:absolute;right:0;bottom:-4%;width:24%;aspect-ratio:9/19;border-radius:28px;background:#0c0c14;padding:7px;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 70px -20px rgba(0,0,0,.85)}
+.phone::before{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:30%;height:10px;border-radius:10px;background:#000;z-index:3}
+.mini{position:relative;width:100%;height:100%;overflow:hidden;border-radius:8px;background:#f5f1ea;color:#1a1a1a;font-family:Inter,sans-serif}
+.phone .mini{border-radius:22px}
+.mini-scroll{position:absolute;inset:0;will-change:transform}
+.mini-nav{display:flex;justify-content:space-between;align-items:center;padding:3.2% 5%;font-size:clamp(7px,.9vw,12px);position:absolute;inset:0 0 auto 0;z-index:2;color:#fff}
+.mini-nav b{font-family:"Space Grotesk";font-size:1.35em;letter-spacing:-.02em}
+.mini-nav span{opacity:.85}
+.mini-hero{position:relative;height:62%;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:flex-end;padding:6% 5%;color:#fff}
+.mini-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.65))}
+.mini-hero *{position:relative}
+.mini-hero h4{font-family:"Space Grotesk";font-size:clamp(14px,2.6vw,36px);line-height:1;letter-spacing:-.03em;margin-bottom:4%}
+.mini-hero .pill{align-self:flex-start;font-size:clamp(7px,.8vw,11px);padding:.7em 1.4em;border-radius:99px;background:var(--acc,#c4743c);color:#fff}
+.mini-body{display:grid;grid-template-columns:repeat(3,1fr);gap:3%;padding:5%}
+.mini-body i{display:block;aspect-ratio:1;border-radius:6px;background-size:cover;background-position:center}
+.mini-lines{padding:0 5% 6%}
+.mini-lines u{display:block;height:6px;border-radius:4px;background:rgba(0,0,0,.12);margin-bottom:6px;text-decoration:none}
+.phone .mini-hero{height:58%}
+.phone .mini-hero h4{font-size:clamp(11px,1.5vw,18px)}
+.phone .mini-nav{padding:22% 8% 0;font-size:clamp(6px,.75vw,9px)}
+.phone .mini-body{grid-template-columns:1fr 1fr}
+.project-meta{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.project-meta h3{font-size:clamp(1.5rem,2.6vw,2.2rem)}
+.project-meta p{color:var(--muted);max-width:44ch}
+.project-meta .tags{display:flex;gap:8px;flex-wrap:wrap}
+.project-meta .tags span{font-size:.78rem;padding:6px 12px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.concept-note{color:var(--muted);font-size:.85rem}
+.work-progress{position:absolute;left:6vw;right:6vw;bottom:60px;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.work-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--lilac))}
+
+/* ===== photo band ===== */
+#band{padding:40px 0 130px}
+.band{position:relative;height:88vh;min-height:520px;border-radius:30px;overflow:hidden;margin:0 auto;width:92vw;clip-path:inset(0 0 0 0 round 30px)}
+.band img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover;will-change:transform}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,6,26,.2),rgba(7,6,26,.85)),radial-gradient(circle at 80% 20%,rgba(90,66,230,.35),transparent 50%)}
+.band-copy{position:absolute;left:6%;right:6%;bottom:9%;z-index:2}
+.band-copy h2{font-size:clamp(2.2rem,5.4vw,4.8rem);font-weight:600;max-width:16ch}
+.band-copy p{color:rgba(228,228,236,.8);max-width:46ch;margin-top:18px}
+.band-clock{position:absolute;top:7%;right:6%;z-index:2;font-family:"Space Grotesk";font-size:clamp(2.6rem,7vw,6rem);font-weight:600;letter-spacing:-.04em;color:rgba(228,228,236,.9)}
+.band-clock small{display:block;font-family:Inter;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--lilac);font-weight:400;text-align:right}
+
+/* ===== gallery strip ===== */
+.gallery{display:flex;gap:18px;width:max-content;padding:0 4vw}
+.gallery-wrap{overflow:hidden;margin-top:70px}
+.gallery figure{flex:none;width:clamp(220px,26vw,360px);aspect-ratio:4/5;border-radius:20px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.gallery figure:nth-child(even){margin-top:60px}
+.gallery img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.gallery figure:hover img{transform:scale(1.04)}
+.gallery figcaption{position:absolute;left:14px;bottom:14px;font-size:.78rem;padding:6px 12px;border-radius:99px;background:rgba(7,6,26,.6);backdrop-filter:blur(8px)}
+
+/* process line */
+.steps{position:relative}
+.steps .pline{position:absolute;left:57px;top:40px;bottom:40px;width:2px;background:var(--line);border-radius:2px}
+.steps .pline i{display:block;width:100%;height:0;background:linear-gradient(180deg,var(--violet),var(--lilac));box-shadow:0 0 12px var(--lilac)}
+.step{position:relative;z-index:1;background:var(--bg2)}
+.step .n{background:var(--bg2);transition:background .4s,color .4s,box-shadow .4s}
+.step.on .n{background:var(--violet);color:#fff;border-color:transparent;box-shadow:0 0 24px rgba(90,66,230,.8)}
+
+/* floating icons */
+.feat .i,.card .ico{display:inline-block;animation:bob 4s ease-in-out infinite}
+.feat:nth-child(2n) .i,.card:nth-child(2n) .ico{animation-delay:-2s}
+@keyframes bob{50%{transform:translateY(-6px)}}
+
+/* contact blobs */
+.contact-box .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none;animation:drift 14s ease-in-out infinite}
+.contact-box .blob.b1{width:340px;height:340px;background:#5a42e6;top:-80px;left:-60px}
+.contact-box .blob.b2{width:280px;height:280px;background:#2b1d86;bottom:-80px;right:10%;animation-delay:-7s}
+@keyframes drift{50%{transform:translate(60px,40px) scale(1.15)}}
+
+/* footer monogram */
+.foot-mono{display:block;width:min(70vw,520px);margin:60px auto 0;color:transparent}
+.foot-mono path{fill:rgba(180,166,255,.06);stroke:rgba(180,166,255,.45);stroke-width:2;stroke-dasharray:4200;stroke-dashoffset:4200}
+
+/* lenis */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+
+@media (max-width:900px){
+  .work-track{flex-direction:column;width:auto;padding:10px 4vw 40px;gap:90px}
+  .project{width:100%}
+  .project-stage{height:62vw}
+  .work-progress{display:none}
+  .steps .pline{left:47px}
+}
+@media (prefers-reduced-motion:reduce){#intro{display:none}}
+
 /* responsive */
 @media (max-width:980px){
   .services,.features{grid-template-columns:1fr 1fr}
@@ -214,6 +325,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><svg viewBox="-10 -10 644 545"><path d="M432 53L423 41L413 32L402 23L391 16L372 7L359 3L345 1L332 0L318 1L298 5L285 10L272 16L255 27L245 36L236 46L226 61L216 47L207 37L197 28L186 20L174 13L162 8L149 4L135 2L122 1L108 2L94 4L81 8L69 13L57 20L41 32L31 42L22 53L12 70L5 89L2 102L0 123L0 210L34 210L34 123L35 108L39 94L43 85L47 76L56 65L63 58L75 49L88 42L97 39L107 37L122 35L136 37L146 39L155 42L168 49L176 54L183 61L190 68L196 76L202 89L206 99L208 113L209 123L209 274L0 274L0 514L193 514L193 480L34 480L34 308L209 308L209 403L210 416L212 430L218 449L228 468L240 484L250 494L266 506L285 516L304 522L318 524L332 525L345 524L359 522L378 516L397 506L413 494L423 484L431 473L442 455L449 436L453 416L454 403L454 102L454 94L456 87L459 76L464 66L471 57L480 49L489 42L500 38L511 35L522 34L533 35L544 38L555 42L564 49L573 57L580 66L585 76L588 87L590 94L590 102L590 497L624 497L624 102L623 90L621 79L616 63L608 48L602 38L594 30L581 19L571 13L556 6L539 1L528 0L516 0L499 2L488 6L473 13L463 19L450 30L439 43L432 53ZM244 108L246 98L250 89L254 80L259 72L269 60L276 54L284 48L293 43L302 39L317 36L327 34L336 34L346 36L361 39L370 43L379 48L390 57L397 64L404 72L409 80L413 89L418 103L419 113L420 123L420 223L243 223L243 123L244 108ZM420 257L420 407L419 417L417 427L413 436L406 449L401 458L394 465L383 475L374 480L365 484L351 489L336 491L327 491L317 490L307 487L298 484L284 477L276 472L269 465L262 458L257 449L250 436L246 427L244 417L243 402L243 257L420 257Z"/></svg><span class="tag">Web design studio</span><span class="count">00</span></div>
 <div id="progress"></div>
 <div class="cursor"></div><div class="cursor-dot"></div>
 
@@ -223,6 +335,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="navlinks" id="navlinks">
       <a href="#about">Studio</a>
       <a href="#services">Services</a>
+      <a href="#work">Work</a>
       <a href="#process">Process</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
@@ -238,7 +351,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="webgl-fallback" aria-hidden="true"><svg class="mono" viewBox="0 0 624 525" aria-label="2AM"><path d="M432 53L423 41L413 32L402 23L391 16L372 7L359 3L345 1L332 0L318 1L298 5L285 10L272 16L255 27L245 36L236 46L226 61L216 47L207 37L197 28L186 20L174 13L162 8L149 4L135 2L122 1L108 2L94 4L81 8L69 13L57 20L41 32L31 42L22 53L12 70L5 89L2 102L0 123L0 210L34 210L34 123L35 108L39 94L43 85L47 76L56 65L63 58L75 49L88 42L97 39L107 37L122 35L136 37L146 39L155 42L168 49L176 54L183 61L190 68L196 76L202 89L206 99L208 113L209 123L209 274L0 274L0 514L193 514L193 480L34 480L34 308L209 308L209 403L210 416L212 430L218 449L228 468L240 484L250 494L266 506L285 516L304 522L318 524L332 525L345 524L359 522L378 516L397 506L413 494L423 484L431 473L442 455L449 436L453 416L454 403L454 102L454 94L456 87L459 76L464 66L471 57L480 49L489 42L500 38L511 35L522 34L533 35L544 38L555 42L564 49L573 57L580 66L585 76L588 87L590 94L590 102L590 497L624 497L624 102L623 90L621 79L616 63L608 48L602 38L594 30L581 19L571 13L556 6L539 1L528 0L516 0L499 2L488 6L473 13L463 19L450 30L439 43L432 53ZM244 108L246 98L250 89L254 80L259 72L269 60L276 54L284 48L293 43L302 39L317 36L327 34L336 34L346 36L361 39L370 43L379 48L390 57L397 64L404 72L409 80L413 89L418 103L419 113L420 123L420 223L243 223L243 123L244 108ZM420 257L420 407L419 417L417 427L413 436L406 449L401 458L394 465L383 475L374 480L365 484L351 489L336 491L327 491L317 490L307 487L298 484L284 477L276 472L269 465L262 458L257 449L250 436L246 427L244 417L243 402L243 257L420 257Z" fill="currentColor" fill-rule="evenodd"/></svg></div>
   <div class="hero-copy wrap">
     <span class="eyebrow"><span class="dot"></span>Web design studio · Malta &amp; Italy</span>
-    <h1>Websites that keep working <em>while you sleep.</em></h1>
+    <h1 id="herotitle">Websites that keep working <em>while you sleep.</em></h1>
     <div class="hero-row">
       <p>We design and build fast, beautiful one-page websites for small businesses across Malta, Italy and Europe, so customers can find you at any hour.</p>
       <div class="hero-ctas">
@@ -273,12 +386,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </div>
     </div>
   </div>
+
+  <div class="gallery-wrap"><div class="gallery" id="gallery"><figure><img src="https://images.unsplash.com/photo-1567880905822-56f8e06fe630?w=700&q=70&auto=format&fit=crop" alt="Cafés" loading="lazy"><figcaption>Cafés</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=700&q=70&auto=format&fit=crop" alt="Barbers" loading="lazy"><figcaption>Barbers</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=700&q=70&auto=format&fit=crop" alt="Salons" loading="lazy"><figcaption>Salons</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=700&q=70&auto=format&fit=crop" alt="Boutiques" loading="lazy"><figcaption>Boutiques</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1736531966511-181b82f3c238?w=700&q=70&auto=format&fit=crop" alt="Restaurants" loading="lazy"><figcaption>Restaurants</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1511081692775-05d0f180a065?w=700&q=70&auto=format&fit=crop" alt="Bars" loading="lazy"><figcaption>Bars</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=700&q=70&auto=format&fit=crop" alt="Beauty" loading="lazy"><figcaption>Beauty</figcaption></figure></div></div>
 </section>
 
 <section id="services">
   <div class="wrap">
     <div class="sec-head">
-      <div><span class="label reveal">Services</span><h2 class="reveal d1">Everything your business needs online.</h2></div>
+      <div><span class="label reveal">Services</span><h2 class="split reveal d1">Everything your business needs online.</h2></div>
       <p class="reveal d2">One clear page that tells people who you are, what you offer and how to reach you. No clutter, no confusion.</p>
     </div>
     <div class="services">
@@ -292,11 +407,64 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="label reveal">Work</span><h2 class="reveal d1 split">What your site could look like.</h2></div>
+      <p class="reveal d2">A few concept designs for the kinds of businesses we build for. Every 2AM site is designed from scratch around your brand.</p>
+    </div>
+  </div>
+  <div class="work-pin" id="workpin">
+    <div class="work-track" id="worktrack">
+      <article class="project">
+        <div class="project-stage">
+          <div class="laptop"><div class="screen"><div class="mini" style="--acc:#c4743c"><div class="mini-scroll"><div class="mini-nav"><b>Kafè Lumi</b><span>About · Menu · Visit</span></div><div class="mini-hero" style="background-image:url(https://images.unsplash.com/photo-1567880905822-56f8e06fe630?w=900&q=70&auto=format&fit=crop)"><h4>Coffee &amp; slow mornings</h4><span class="pill">Book now</span></div><div class="mini-body"><i style="background-image:url(https://images.unsplash.com/photo-1511081692775-05d0f180a065?w=300&q=70&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=300&q=70&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1567880905822-56f8e06fe630?w=300&q=70&auto=format&fit=crop)"></i></div><div class="mini-lines"><u style="width:70%"></u><u style="width:90%"></u><u style="width:55%"></u></div></div></div></div><div class="base"></div></div>
+          <div class="phone"><div class="mini" style="--acc:#c4743c"><div class="mini-scroll"><div class="mini-nav"><b>Kafè Lumi</b><span>Menu</span></div><div class="mini-hero" style="background-image:url(https://images.unsplash.com/photo-1567880905822-56f8e06fe630?w=500&q=70&auto=format&fit=crop)"><h4>Coffee &amp; slow mornings</h4><span class="pill">Book now</span></div><div class="mini-body"><i style="background-image:url(https://images.unsplash.com/photo-1511081692775-05d0f180a065?w=300&q=70&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=300&q=70&auto=format&fit=crop)"></i></div><div class="mini-lines"><u style="width:70%"></u><u style="width:90%"></u><u style="width:55%"></u></div></div></div></div>
+        </div>
+        <div class="project-meta"><div><span class="label" style="margin-bottom:8px">Café · Valletta</span><h3>Kafè Lumi</h3><p>Menu, opening hours, map and a one-tap WhatsApp order button.</p></div><div class="tags"><span>Menu</span><span>Google Maps</span><span>WhatsApp</span></div></div>
+      </article>
+      <article class="project">
+        <div class="project-stage">
+          <div class="laptop"><div class="screen"><div class="mini" style="--acc:#1f1f1f"><div class="mini-scroll"><div class="mini-nav"><b>Fade &amp; Co.</b><span>About · Menu · Visit</span></div><div class="mini-hero" style="background-image:url(https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=900&q=70&auto=format&fit=crop)"><h4>Sharp cuts. No waiting.</h4><span class="pill">Book now</span></div><div class="mini-body"><i style="background-image:url(https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=300&q=70&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=300&q=70&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=300&q=70&auto=format&fit=crop)"></i></div><div class="mini-lines"><u style="width:70%"></u><u style="width:90%"></u><u style="width:55%"></u></div></div></div></div><div class="base"></div></div>
+          <div class="phone"><div class="mini" style="--acc:#1f1f1f"><div class="mini-scroll"><div class="mini-nav"><b>Fade &amp; Co.</b><span>Menu</span></div><div class="mini-hero" style="background-image:url(https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=500&q=70&auto=format&fit=crop)"><h4>Sharp cuts. No waiting.</h4><span class="pill">Book now</span></div><div class="mini-body"><i style="background-image:url(https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=300&q=70&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=300&q=70&auto=format&fit=crop)"></i></div><div class="mini-lines"><u style="width:70%"></u><u style="width:90%"></u><u style="width:55%"></u></div></div></div></div>
+        </div>
+        <div class="project-meta"><div><span class="label" style="margin-bottom:8px">Barber · Sliema</span><h3>Fade &amp; Co.</h3><p>Prices, gallery of cuts and online booking that fills the chair.</p></div><div class="tags"><span>Booking</span><span>Price list</span><span>Gallery</span></div></div>
+      </article>
+      <article class="project">
+        <div class="project-stage">
+          <div class="laptop"><div class="screen"><div class="mini" style="--acc:#b5577a"><div class="mini-scroll"><div class="mini-nav"><b>Studio Rosa</b><span>About · Menu · Visit</span></div><div class="mini-hero" style="background-image:url(https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=900&q=70&auto=format&fit=crop)"><h4>Colour, cut &amp; care</h4><span class="pill">Book now</span></div><div class="mini-body"><i style="background-image:url(https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=300&q=70&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=300&q=70&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=300&q=70&auto=format&fit=crop)"></i></div><div class="mini-lines"><u style="width:70%"></u><u style="width:90%"></u><u style="width:55%"></u></div></div></div></div><div class="base"></div></div>
+          <div class="phone"><div class="mini" style="--acc:#b5577a"><div class="mini-scroll"><div class="mini-nav"><b>Studio Rosa</b><span>Menu</span></div><div class="mini-hero" style="background-image:url(https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=500&q=70&auto=format&fit=crop)"><h4>Colour, cut &amp; care</h4><span class="pill">Book now</span></div><div class="mini-body"><i style="background-image:url(https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=300&q=70&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=300&q=70&auto=format&fit=crop)"></i></div><div class="mini-lines"><u style="width:70%"></u><u style="width:90%"></u><u style="width:55%"></u></div></div></div></div>
+        </div>
+        <div class="project-meta"><div><span class="label" style="margin-bottom:8px">Hair salon · Milan</span><h3>Studio Rosa</h3><p>Italian and English versions, team profiles and Instagram feed.</p></div><div class="tags"><span>Bilingual</span><span>Team</span><span>Instagram</span></div></div>
+      </article>
+      <article class="project">
+        <div class="project-stage">
+          <div class="laptop"><div class="screen"><div class="mini" style="--acc:#6d5b47"><div class="mini-scroll"><div class="mini-nav"><b>Atelier Nove</b><span>About · Menu · Visit</span></div><div class="mini-hero" style="background-image:url(https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=900&q=70&auto=format&fit=crop)"><h4>New season, new pieces</h4><span class="pill">Book now</span></div><div class="mini-body"><i style="background-image:url(https://images.unsplash.com/photo-1555529771-835f59fc5efe?w=300&q=70&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=300&q=70&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1555529771-835f59fc5efe?w=300&q=70&auto=format&fit=crop)"></i></div><div class="mini-lines"><u style="width:70%"></u><u style="width:90%"></u><u style="width:55%"></u></div></div></div></div><div class="base"></div></div>
+          <div class="phone"><div class="mini" style="--acc:#6d5b47"><div class="mini-scroll"><div class="mini-nav"><b>Atelier Nove</b><span>Menu</span></div><div class="mini-hero" style="background-image:url(https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=500&q=70&auto=format&fit=crop)"><h4>New season, new pieces</h4><span class="pill">Book now</span></div><div class="mini-body"><i style="background-image:url(https://images.unsplash.com/photo-1555529771-835f59fc5efe?w=300&q=70&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=300&q=70&auto=format&fit=crop)"></i></div><div class="mini-lines"><u style="width:70%"></u><u style="width:90%"></u><u style="width:55%"></u></div></div></div></div>
+        </div>
+        <div class="project-meta"><div><span class="label" style="margin-bottom:8px">Boutique · Rome</span><h3>Atelier Nove</h3><p>Lookbook, store location and a direct line to message about stock.</p></div><div class="tags"><span>Lookbook</span><span>Location</span><span>Contact</span></div></div>
+      </article>
+    </div>
+    <div class="work-progress"><i id="workbar"></i></div>
+  </div>
+</section>
+
+<section id="band">
+  <div class="band" id="bandbox">
+    <img src="https://images.unsplash.com/photo-1603287208750-496eec1bd190?w=1800&q=70&auto=format&fit=crop" alt="People walking along the seafront" loading="lazy" id="bandimg">
+    <div class="band-clock"><small>Your site, right now</small><span id="clock">02:00</span></div>
+    <div class="band-copy">
+      <h2 class="split">Your customers are searching. Even at 2AM.</h2>
+      <p>Tourists planning tomorrow, locals looking for a table tonight. A good website answers them while your doors are closed.</p>
+    </div>
+  </div>
+</section>
+
 <section id="process">
   <div class="wrap process">
     <div class="process-left">
       <span class="label reveal">Process</span>
-      <h2 class="reveal d1">From idea to live in four steps.</h2>
+      <h2 class="split reveal d1">From idea to live in four steps.</h2>
       <p class="reveal d2">Simple, quick and handled for you. You focus on your business, we do the rest.</p>
       <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
         <circle cx="60" cy="60" r="52" stroke="rgba(180,166,255,.15)"/>
@@ -306,6 +474,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </svg>
     </div>
     <div class="steps" id="steps">
+      <div class="pline"><i id="pline"></i></div>
       <div class="step reveal"><div class="n">1</div><div><h3>Quick chat</h3><p>Tell us about your business, your customers and what you want people to do when they visit.</p></div></div>
       <div class="step reveal"><div class="n">2</div><div><h3>Design</h3><p>We design your page and send you a preview link you can open on your phone.</p></div></div>
       <div class="step reveal"><div class="n">3</div><div><h3>Refine</h3><p>You tell us what to change. We tweak text, photos and colours until it feels right.</p></div></div>
@@ -317,7 +486,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section id="features">
   <div class="wrap">
     <div class="sec-head">
-      <div><span class="label reveal">Built in</span><h2 class="reveal d1">Modern by default.</h2></div>
+      <div><span class="label reveal">Built in</span><h2 class="split reveal d1">Modern by default.</h2></div>
       <p class="reveal d2">Every 2AM site comes with the details that make a business look current and trustworthy.</p>
     </div>
     <div class="features">
@@ -336,7 +505,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section id="faq">
   <div class="wrap">
     <div class="sec-head" style="justify-content:center;text-align:center">
-      <div><span class="label reveal">FAQ</span><h2 class="reveal d1">Good questions.</h2></div>
+      <div><span class="label reveal">FAQ</span><h2 class="split reveal d1">Good questions.</h2></div>
     </div>
     <div class="faq">
       <details class="reveal"><summary>Why only one page?<span class="pm">+</span></summary><p>Most small businesses don't need a big website. One well-designed page gives customers everything they're looking for, loads quickly and is easy to keep up to date.</p></details>
@@ -350,11 +519,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <section id="contact">
   <div class="wrap">
-    <div class="contact-box reveal">
+    <div class="contact-box reveal"><span class="blob b1"></span><span class="blob b2"></span>
       <div class="contact-grid">
         <div>
           <span class="label">Contact</span>
-          <h2>Let's build yours.</h2>
+          <h2 class="split">Let's build yours.</h2>
           <p>Tell us a little about your business and we'll get back to you with ideas and a quote.</p>
           <a class="mail" href="mailto:info.2amweb@gmail.com">info.2amweb@gmail.com</a>
         </div>
@@ -386,10 +555,148 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <footer>
   <div class="wrap">
     <span>© <span id="yr"></span> 2AM. Web design for small businesses.</span>
-    <span>Malta · Italy · Europe</span>
+    <span>Malta · Italy · Europe · Photos: <a href="https://unsplash.com" style="text-decoration:underline">Unsplash</a></span>
   </div>
+  <svg class="foot-mono" viewBox="-10 -10 644 545" aria-hidden="true"><path id="footpath" d="M432 53L423 41L413 32L402 23L391 16L372 7L359 3L345 1L332 0L318 1L298 5L285 10L272 16L255 27L245 36L236 46L226 61L216 47L207 37L197 28L186 20L174 13L162 8L149 4L135 2L122 1L108 2L94 4L81 8L69 13L57 20L41 32L31 42L22 53L12 70L5 89L2 102L0 123L0 210L34 210L34 123L35 108L39 94L43 85L47 76L56 65L63 58L75 49L88 42L97 39L107 37L122 35L136 37L146 39L155 42L168 49L176 54L183 61L190 68L196 76L202 89L206 99L208 113L209 123L209 274L0 274L0 514L193 514L193 480L34 480L34 308L209 308L209 403L210 416L212 430L218 449L228 468L240 484L250 494L266 506L285 516L304 522L318 524L332 525L345 524L359 522L378 516L397 506L413 494L423 484L431 473L442 455L449 436L453 416L454 403L454 102L454 94L456 87L459 76L464 66L471 57L480 49L489 42L500 38L511 35L522 34L533 35L544 38L555 42L564 49L573 57L580 66L585 76L588 87L590 94L590 102L590 497L624 497L624 102L623 90L621 79L616 63L608 48L602 38L594 30L581 19L571 13L556 6L539 1L528 0L516 0L499 2L488 6L473 13L463 19L450 30L439 43L432 53ZM244 108L246 98L250 89L254 80L259 72L269 60L276 54L284 48L293 43L302 39L317 36L327 34L336 34L346 36L361 39L370 43L379 48L390 57L397 64L404 72L409 80L413 89L418 103L419 113L420 123L420 223L243 223L243 123L244 108ZM420 257L420 407L419 417L417 427L413 436L406 449L401 458L394 465L383 475L374 480L365 484L351 489L336 491L327 491L317 490L307 487L298 484L284 477L276 472L269 465L262 458L257 449L250 436L246 427L244 417L243 402L243 257L420 257Z"/></svg>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const intro = document.getElementById('intro');
+  if (!window.gsap || reduce) { document.documentElement.classList.add('no-intro'); return; }
+  gsap.registerPlugin(ScrollTrigger);
+
+  // smooth scroll
+  let lenis = null;
+  if (window.Lenis) {
+    lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href')); if (!t) return;
+      e.preventDefault(); lenis.scrollTo(t, { offset: -70, duration: 1.4 });
+    }));
+  }
+
+  // split helper: words inside masks
+  const split = el => {
+    const walk = node => [...node.childNodes].flatMap(n => {
+      if (n.nodeType === 3) return n.textContent.split(/(\s+)/).filter(Boolean).map(w => /^\s+$/.test(w) ? document.createTextNode(w) : (() => { const o = document.createElement('span'); o.className = 'split-line'; o.innerHTML = `<span class="split-word">${w}</span>`; return o; })());
+      const c = n.cloneNode(false); walk(n).forEach(x => c.appendChild(x)); return [c];
+    });
+    const parts = walk(el); el.innerHTML = ''; parts.forEach(p => el.appendChild(p));
+    return el.querySelectorAll('.split-word');
+  };
+
+  // intro
+  const tl = gsap.timeline();
+  if (intro && !sessionStorage.getItem('2am-intro')) {
+    try { sessionStorage.setItem('2am-intro', '1'); } catch (e) {}
+    lenis && lenis.stop();
+    const path = intro.querySelector('path'), count = intro.querySelector('.count'), c = { v: 0 };
+    tl.to(path, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut' })
+      .to(c, { v: 100, duration: 1.6, ease: 'power2.inOut', onUpdate: () => count.textContent = String(Math.round(c.v)).padStart(2, '0') }, 0)
+      .to(path, { fill: '#e4e4ec', duration: .5 }, '-=.2')
+      .to(intro, { clipPath: 'inset(0 0 100% 0)', duration: 1, ease: 'expo.inOut', onComplete: () => { intro.remove(); lenis && lenis.start(); } }, '+=.2');
+  } else if (intro) intro.remove();
+
+  // hero
+  const hw = split(document.getElementById('herotitle'));
+  tl.from(hw, { yPercent: 115, rotate: 4, duration: 1.1, stagger: .06, ease: 'expo.out' }, intro && intro.isConnected ? '-=.55' : 0)
+    .from('.eyebrow, .hero-row p, .hero-ctas .btn, nav .logo, nav .btn.small, nav .burger', { y: 24, opacity: 0, duration: .8, stagger: .07, ease: 'power3.out', clearProps: 'transform,opacity' }, '-=.8')
+    .from('#scene', { opacity: 0, scale: 1.08, duration: 1.6, ease: 'power2.out' }, '<');
+  gsap.to('.hero-copy', { yPercent: -30, opacity: .2, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+
+  // section headings
+  document.querySelectorAll('h2.split').forEach(h => {
+    h.classList.remove('reveal'); h.style.opacity = 1; h.style.transform = 'none';
+    gsap.from(split(h), { yPercent: 115, rotate: 3, duration: 1, stagger: .05, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%' } });
+  });
+
+  // marquee speeds up with scroll
+  const track = document.querySelector('.marquee-track');
+  if (track) {
+    track.style.animation = 'none';
+    let x = 0, dir = -1, boost = 0; const half = () => track.scrollWidth / 2;
+    ScrollTrigger.create({ onUpdate: self => { dir = self.direction === 1 ? -1 : 1; boost = Math.min(Math.abs(self.getVelocity()) / 120, 18); } });
+    gsap.ticker.add(() => { x += dir * (0.6 + boost); boost *= 0.92; const h = half(); if (x <= -h) x += h; if (x > 0) x -= h; track.style.transform = `translateX(${x}px)`; });
+  }
+
+  // brand card + gallery
+  gsap.from('.brand-card', { rotateX: 25, rotateY: -12, scale: .85, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.brand-card', start: 'top 85%' } });
+  const gal = document.getElementById('gallery');
+  if (gal) {
+    gsap.fromTo(gal, { x: () => innerWidth * 0.15 }, { x: () => -(gal.scrollWidth - innerWidth * 0.85), ease: 'none', scrollTrigger: { trigger: gal, start: 'top bottom', end: 'bottom top', scrub: 1, invalidateOnRefresh: true } });
+    gal.querySelectorAll('figure').forEach((f, i) => gsap.from(f, { y: 80, opacity: 0, rotate: i % 2 ? 3 : -3, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: gal, start: 'top 90%' }, delay: i * .06 }));
+  }
+
+  // services cards flip in
+  gsap.utils.toArray('.services .card').forEach((c, i) => {
+    c.classList.remove('reveal');
+    gsap.from(c, { rotateX: -55, y: 80, opacity: 0, transformOrigin: '50% 0%', duration: 1.2, ease: 'expo.out', delay: (i % 3) * .1, scrollTrigger: { trigger: c, start: 'top 90%' } });
+  });
+
+  // work: horizontal pin on desktop
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 901px)', () => {
+    const wt = document.getElementById('worktrack'), bar = document.getElementById('workbar');
+    const dist = () => wt.scrollWidth - innerWidth;
+    const tw = gsap.to(wt, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#workpin', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1, onUpdate: s => bar.style.width = (s.progress * 100) + '%' } });
+    wt.querySelectorAll('.project').forEach(p => {
+      gsap.from(p.querySelector('.phone'), { y: 120, rotate: 8, opacity: 0, ease: 'power2.out', scrollTrigger: { trigger: p, containerAnimation: tw, start: 'left 85%', end: 'left 40%', scrub: true } });
+      gsap.from(p.querySelector('.laptop'), { rotateY: 18, scale: .9, transformPerspective: 1200, ease: 'power2.out', scrollTrigger: { trigger: p, containerAnimation: tw, start: 'left 100%', end: 'left 30%', scrub: true } });
+      p.querySelectorAll('.mini-scroll').forEach(m => gsap.to(m, { yPercent: -28, ease: 'none', scrollTrigger: { trigger: p, containerAnimation: tw, start: 'left 60%', end: 'right 20%', scrub: true } }));
+    });
+  });
+  mm.add('(max-width: 900px)', () => {
+    document.querySelectorAll('.project').forEach(p => {
+      gsap.from(p.querySelector('.laptop'), { y: 60, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: p, start: 'top 85%' } });
+      gsap.from(p.querySelector('.phone'), { y: 100, x: 30, rotate: 8, opacity: 0, duration: 1.2, delay: .15, ease: 'expo.out', scrollTrigger: { trigger: p, start: 'top 85%' } });
+      p.querySelectorAll('.mini-scroll').forEach(m => gsap.to(m, { yPercent: -28, ease: 'none', scrollTrigger: { trigger: p, start: 'top 70%', end: 'bottom 20%', scrub: true } }));
+    });
+  });
+
+  // photo band: grow open + parallax
+  gsap.fromTo('#bandbox', { clipPath: 'inset(12% 18% 12% 18% round 30px)' }, { clipPath: 'inset(0% 0% 0% 0% round 30px)', ease: 'none', scrollTrigger: { trigger: '#bandbox', start: 'top 95%', end: 'top 20%', scrub: true } });
+  gsap.fromTo('#bandimg', { yPercent: -8, scale: 1.15 }, { yPercent: 8, scale: 1, ease: 'none', scrollTrigger: { trigger: '#bandbox', start: 'top bottom', end: 'bottom top', scrub: true } });
+  const clk = document.getElementById('clock'), tick = () => { const d = new Date(); clk.textContent = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false }); };
+  tick(); setInterval(tick, 15000);
+  gsap.from('.band-clock', { y: -30, opacity: 0, duration: 1, scrollTrigger: { trigger: '#bandbox', start: 'top 60%' } });
+
+  // process: line draws, steps light up
+  const steps = gsap.utils.toArray('.step');
+  gsap.to('#pline', { height: '100%', ease: 'none', scrollTrigger: { trigger: '#steps', start: 'top 60%', end: 'bottom 60%', scrub: true } });
+  steps.forEach(st => {
+    st.classList.remove('reveal');
+    gsap.from(st, { x: 80, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: st, start: 'top 88%' } });
+    ScrollTrigger.create({ trigger: st, start: 'top 60%', onEnter: () => st.classList.add('on'), onLeaveBack: () => st.classList.remove('on') });
+  });
+
+  // features: batch pop-in
+  gsap.utils.toArray('.feat').forEach(f => f.classList.remove('reveal'));
+  ScrollTrigger.batch('.feat', { start: 'top 90%', onEnter: b => gsap.from(b, { scale: .7, y: 40, opacity: 0, duration: .9, stagger: .08, ease: 'back.out(1.6)' }), once: true });
+
+  // faq
+  gsap.utils.toArray('.faq details').forEach(d => {
+    d.classList.remove('reveal');
+    gsap.from(d, { x: -40, opacity: 0, duration: .9, ease: 'expo.out', scrollTrigger: { trigger: d, start: 'top 92%' } });
+    d.addEventListener('toggle', () => { if (d.open) gsap.from(d.querySelector('p'), { y: -10, opacity: 0, duration: .5, ease: 'power2.out' }); });
+  });
+
+  // contact
+  gsap.from('.contact-box', { scale: .92, borderRadius: 80, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.contact-box', start: 'top 85%' } });
+  gsap.from('#form > *', { y: 30, opacity: 0, stagger: .06, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: '#form', start: 'top 85%' } });
+
+  // footer monogram draw
+  gsap.to('#footpath', { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '.foot-mono', start: 'top 95%', end: 'bottom 90%', scrub: true } });
+
+  addEventListener('load', () => ScrollTrigger.refresh());
+})();
+</script>
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
