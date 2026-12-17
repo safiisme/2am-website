@@ -23,7 +23,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%27-120%20-170%20864%20864%27%3E%3Crect%20x%3D%27-120%27%20y%3D%27-170%27%20width%3D%27864%27%20height%3D%27864%27%20rx%3D%27190%27%20fill%3D%27%232b1d86%27/%3E%3Cpath%20d%3D%27M432%2053L423%2041L413%2032L402%2023L391%2016L372%207L359%203L345%201L332%200L318%201L298%205L285%2010L272%2016L255%2027L245%2036L236%2046L226%2061L216%2047L207%2037L197%2028L186%2020L174%2013L162%208L149%204L135%202L122%201L108%202L94%204L81%208L69%2013L57%2020L41%2032L31%2042L22%2053L12%2070L5%2089L2%20102L0%20123L0%20210L34%20210L34%20123L35%20108L39%2094L43%2085L47%2076L56%2065L63%2058L75%2049L88%2042L97%2039L107%2037L122%2035L136%2037L146%2039L155%2042L168%2049L176%2054L183%2061L190%2068L196%2076L202%2089L206%2099L208%20113L209%20123L209%20274L0%20274L0%20514L193%20514L193%20480L34%20480L34%20308L209%20308L209%20403L210%20416L212%20430L218%20449L228%20468L240%20484L250%20494L266%20506L285%20516L304%20522L318%20524L332%20525L345%20524L359%20522L378%20516L397%20506L413%20494L423%20484L431%20473L442%20455L449%20436L453%20416L454%20403L454%20102L454%2094L456%2087L459%2076L464%2066L471%2057L480%2049L489%2042L500%2038L511%2035L522%2034L533%2035L544%2038L555%2042L564%2049L573%2057L580%2066L585%2076L588%2087L590%2094L590%20102L590%20497L624%20497L624%20102L623%2090L621%2079L616%2063L608%2048L602%2038L594%2030L581%2019L571%2013L556%206L539%201L528%200L516%200L499%202L488%206L473%2013L463%2019L450%2030L439%2043L432%2053ZM244%20108L246%2098L250%2089L254%2080L259%2072L269%2060L276%2054L284%2048L293%2043L302%2039L317%2036L327%2034L336%2034L346%2036L361%2039L370%2043L379%2048L390%2057L397%2064L404%2072L409%2080L413%2089L418%20103L419%20113L420%20123L420%20223L243%20223L243%20123L244%20108ZM420%20257L420%20407L419%20417L417%20427L413%20436L406%20449L401%20458L394%20465L383%20475L374%20480L365%20484L351%20489L336%20491L327%20491L317%20490L307%20487L298%20484L284%20477L276%20472L269%20465L262%20458L257%20449L250%20436L246%20427L244%20417L243%20402L243%20257L420%20257Z%27%20fill%3D%27%23e4e4ec%27%20fill-rule%3D%27evenodd%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#07061a; --bg2:#0e0b2c; --velvet:#2b1d86; --violet:#5a42e6; --lilac:#b4a6ff;
@@ -64,74 +64,27 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .btn.small{padding:10px 20px;font-size:.88rem}
 .burger{display:none;background:none;border:0;color:var(--silver);font-size:1.6rem;cursor:pointer}
 
-/* hero (clean, side by side) */
-#hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:110px 0 60px}
-#hero .h-bg{position:absolute;inset:0;pointer-events:none}
-#hero .h-grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;
-  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 10%,transparent 75%);opacity:.55}
-#hero .h-glow{position:absolute;border-radius:50%;filter:blur(90px)}
-#hero .h-g1{width:760px;height:440px;left:50%;top:-200px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(90,66,230,.75),transparent);animation:breathe 8s ease-in-out infinite}
-#hero .h-g2{width:520px;height:420px;right:-6%;top:38%;background:radial-gradient(closest-side,rgba(180,120,255,.25),transparent);animation:breathe 10s ease-in-out infinite reverse}
-@keyframes breathe{50%{opacity:.65;transform:translateX(-50%) scale(1.08)}}
-#hero .h-spot{position:absolute;width:560px;height:560px;left:var(--sx,30%);top:var(--sy,40%);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(180,166,255,.13),transparent);transition:left .25s ease-out,top .25s ease-out}
-#hero .h-fade{position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(180deg,transparent,var(--bg));pointer-events:none;z-index:3}
-.h-layout{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;width:min(1240px,92vw);margin:0 auto}
-.h-pill{display:inline-flex;align-items:center;gap:10px;padding:7px 8px 7px 14px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:.84rem;color:#cfcbe0;backdrop-filter:blur(8px);transition:border-color .3s}
-.h-pill:hover{border-color:rgba(180,166,255,.45)}
-.h-pill .dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80;animation:pulse 2s infinite}
-@keyframes pulse{50%{opacity:.35}}
-.h-pill .arr{padding:3px 10px;border-radius:99px;background:rgba(180,166,255,.14);color:var(--lilac);font-size:.8rem}
-.h-pill .short{display:none}
-#herotitle{font-weight:700;font-size:clamp(2.6rem,5.6vw,5.4rem);line-height:.98;letter-spacing:-.045em;margin:26px 0 0;max-width:13ch;color:#f4f3f8}
-#herotitle em{font-style:normal;color:#b3a3ff}
-#herotitle em .split-word,#herotitle em{background:linear-gradient(90deg,#d3c8ff,#8f7bff 60%,#d6ccff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.h-sub{max-width:44ch;margin-top:24px;color:var(--muted);font-size:1.1rem;line-height:1.6}
-.h-ctas{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
-.hbtn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:12px;font-weight:500;font-size:.95rem;transition:transform .25s,box-shadow .3s,background .3s,border-color .3s;will-change:transform}
-.hbtn.primary{background:#fff;color:#0b0a1c;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 10px 40px -10px rgba(180,166,255,.6)}
-.hbtn.primary:hover{box-shadow:0 0 0 1px rgba(255,255,255,.3),0 14px 50px -8px rgba(180,166,255,.9)}
-.hbtn.ghost{border:1px solid var(--line);color:var(--silver);background:rgba(255,255,255,.03)}
-.hbtn.ghost:hover{border-color:rgba(180,166,255,.45);background:rgba(255,255,255,.06)}
-.h-proof{display:flex;gap:24px;margin-top:28px;color:#7f7996;font-size:.84rem;flex-wrap:wrap;list-style:none}
-.h-proof li::before{content:"✓ ";color:var(--lilac)}
-/* device mockups */
-.h-shot{position:relative;perspective:1600px}
-.h-frame{border-radius:16px;border:1px solid rgba(255,255,255,.12);background:#0e0c22;overflow:hidden;
-  box-shadow:0 0 0 1px rgba(0,0,0,.6),0 60px 120px -30px rgba(90,66,230,.5),0 30px 60px -30px #000;transform:rotateY(-14deg) rotateX(6deg);transform-origin:0 50%;will-change:transform}
-.h-bar{display:flex;align-items:center;gap:7px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.06)}
-.h-bar i{width:11px;height:11px;border-radius:50%;background:#2c2a40}
-.h-bar span{margin:0 auto;padding:5px 50px;border-radius:7px;background:rgba(255,255,255,.05);font-size:.74rem;color:#8a85a0}
-.h-site{position:relative;height:430px;overflow:hidden;background:#f5f1ea;color:#1a1a1a}
-.h-scroll{position:absolute;inset:0 0 auto 0;will-change:transform}
-.h-site .s-hero{position:relative;height:290px;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:flex-end;padding:30px 36px;color:#fff}
-.h-site .s-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.6))}
-.h-site .s-hero>*{position:relative}
-.h-site .s-nav{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:18px 36px;font-size:.8rem;z-index:2;color:#fff}
-.h-site .s-nav b{font-family:"Space Grotesk";font-size:1.05rem}
-.h-site h4{font-family:Georgia,serif;font-size:2.3rem;line-height:1.05;font-weight:700}
-.h-site .s-btn{align-self:flex-start;margin-top:14px;background:#c4743c;padding:9px 18px;border-radius:99px;font-size:.8rem}
-.h-site .s-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:22px 36px}
-.h-site .s-row i{display:block;height:120px;border-radius:12px;background-size:cover;background-position:center}
-.h-site .s-lines{padding:4px 36px 30px}
-.h-site .s-lines u{display:block;height:8px;border-radius:4px;background:rgba(0,0,0,.1);margin-bottom:10px;text-decoration:none}
-.h-phone{position:absolute;right:-14px;bottom:-46px;width:150px;aspect-ratio:9/19;border-radius:26px;background:#0c0c14;border:1px solid rgba(255,255,255,.15);padding:6px;box-shadow:0 30px 60px -10px #000;z-index:4;will-change:transform}
-.h-phone::before{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:34%;height:9px;border-radius:9px;background:#000;z-index:3}
-.h-phone .p-screen{position:relative;width:100%;height:100%;border-radius:20px;overflow:hidden;background:#f5f1ea}
-.h-phone .p-hero{height:58%;background-size:cover;background-position:center;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;color:#fff}
-.h-phone .p-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.6))}
-.h-phone .p-hero *{position:relative}
-.h-phone b{font-family:Georgia,serif;font-size:.95rem;line-height:1.1}
-.h-phone .p-btn{align-self:flex-start;margin-top:6px;background:#b5577a;padding:4px 9px;border-radius:99px;font-size:.55rem}
-.h-phone .p-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px}
-.h-phone .p-row i{display:block;height:46px;border-radius:6px;background-size:cover;background-position:center}
-@media (max-width:900px){
-  #hero{align-items:flex-start;padding-top:120px}
-  .h-layout{grid-template-columns:1fr;gap:56px}
-  .h-phone{width:110px;right:-6px;bottom:-30px}
-  .h-site{height:300px}.h-site .s-hero{height:200px;padding:18px 20px}.h-site h4{font-size:1.5rem}.h-site .s-nav{padding:14px 20px}.h-site .s-row{padding:14px 20px;gap:8px}.h-site .s-row i{height:70px}
-  .h-frame{transform:rotateY(-6deg) rotateX(4deg)}
-}
-@media (max-width:560px){.h-pill .long{display:none}.h-pill .short{display:inline}.h-proof{gap:14px}}
+/* hero (velvet) */
+#hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:110px 0 90px;color:#ecebf3}
+#hero .v-bg{position:absolute;inset:-4%;background:#1b1360 url(assets/velvet.jpg) center/cover;animation:drift 28s ease-in-out infinite alternate;will-change:transform}
+@keyframes drift{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.12) translate(-1.5%,1%)}}
+#hero::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 42%,rgba(27,19,96,0) 15%,rgba(10,7,40,.78) 85%)}
+#hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:140px;z-index:1;background:linear-gradient(180deg,transparent,var(--bg))}
+.v-center{position:relative;z-index:2;text-align:center;width:min(1000px,92vw);margin:0 auto}
+.v-logo{width:min(30vw,300px);aspect-ratio:1;margin:0 auto;background:url(assets/2am-logo.jpg) center/150% no-repeat;border-radius:50%;will-change:transform;
+  -webkit-mask-image:radial-gradient(circle,#000 52%,transparent 72%);mask-image:radial-gradient(circle,#000 52%,transparent 72%)}
+.v-kicker{font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(236,235,243,.7);margin-top:6px}
+#herotitle{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(2.5rem,5vw,4.8rem);line-height:1.02;letter-spacing:-.01em;margin:22px auto 0;max-width:18ch;color:#f1f0f7}
+#herotitle em{font-style:italic;color:#d9d4ff}
+.v-sub{max-width:46ch;margin:20px auto 0;color:rgba(236,235,243,.78);line-height:1.6;font-size:1.05rem}
+.v-ctas{display:flex;gap:14px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+.vbtn{display:inline-flex;align-items:center;padding:14px 26px;border-radius:999px;font-weight:500;font-size:.95rem;transition:background .3s,color .3s,border-color .3s,transform .25s;will-change:transform}
+.vbtn.solid{background:#ecebf3;color:#1b1360}
+.vbtn.solid:hover{background:#fff}
+.vbtn.line{border:1px solid rgba(236,235,243,.4);color:#ecebf3}
+.vbtn.line:hover{border-color:#ecebf3;background:rgba(236,235,243,.08)}
+.v-foot{position:absolute;left:5vw;right:5vw;bottom:26px;z-index:2;display:flex;justify-content:space-between;font-size:.78rem;letter-spacing:.06em;color:rgba(236,235,243,.6)}
+@media (max-width:760px){.v-logo{width:58vw}#hero{padding-top:100px}.v-foot{bottom:18px}}
 
 /* marquee */
 .marquee{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;background:var(--bg2)}
@@ -544,34 +497,18 @@ html.lenis,html.lenis body{height:auto}
 </nav>
 
 <header id="hero">
-  <div class="h-bg"><div class="h-grid"></div><div class="h-glow h-g1"></div><div class="h-glow h-g2"></div><div class="h-spot"></div></div>
-  <div class="h-layout">
-    <div class="h-copy">
-      <a class="h-pill" href="#work"><span class="dot"></span><span class="long">Now taking projects in Malta &amp; Italy</span><span class="short">Taking new projects</span><span class="arr">See work →</span></a>
-      <h1 id="herotitle">Websites that keep working <em>while you sleep.</em></h1>
-      <p class="h-sub">Fast, beautiful one-page websites for small businesses in Malta, Italy and across Europe.</p>
-      <div class="h-ctas">
-        <a href="#contact" class="hbtn primary magnetic">Get your website →</a>
-        <a href="#work" class="hbtn ghost magnetic">See our work</a>
-      </div>
-      <ul class="h-proof"><li>Made for phones</li><li>Google-ready</li><li>WhatsApp &amp; booking buttons</li></ul>
-    </div>
-    <div class="h-shot" aria-hidden="true">
-      <div class="h-frame" id="hframe">
-        <div class="h-bar"><i></i><i></i><i></i><span>kafelumi.com</span></div>
-        <div class="h-site"><div class="h-scroll" id="hscroll">
-          <div class="s-hero" style="background-image:url(https://images.unsplash.com/photo-1567880905822-56f8e06fe630?w=1000&q=72&auto=format&fit=crop)"><div class="s-nav"><b>Kafè Lumi</b><span>About · Menu · Visit</span></div><h4>Coffee &amp; slow mornings</h4><span class="s-btn">Book a table</span></div>
-          <div class="s-row"><i style="background-image:url(https://images.unsplash.com/photo-1511081692775-05d0f180a065?w=400&q=72&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=400&q=72&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1567880905822-56f8e06fe630?w=400&q=72&auto=format&fit=crop)"></i></div>
-          <div class="s-lines"><u style="width:62%"></u><u style="width:88%"></u><u style="width:46%"></u></div>
-        </div></div>
-      </div>
-      <div class="h-phone" id="hphone"><div class="p-screen">
-        <div class="p-hero" style="background-image:url(https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=400&q=72&auto=format&fit=crop)"><b>Studio Rosa</b><span class="p-btn">Book now</span></div>
-        <div class="p-row"><i style="background-image:url(https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=200&q=72&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=200&q=72&auto=format&fit=crop)"></i></div>
-      </div></div>
+  <div class="v-bg" aria-hidden="true"></div>
+  <div class="v-center">
+    <div class="v-logo" id="vlogo" role="img" aria-label="2AM monogram in silver on purple velvet"></div>
+    <div class="v-kicker">Web design studio · Malta &amp; Italy</div>
+    <h1 id="herotitle">Websites for small businesses, made with <em>care</em> after hours.</h1>
+    <p class="v-sub">We’re a two-person studio. Every site is designed by hand around your shop, your photos and your customers.</p>
+    <div class="v-ctas">
+      <a href="#contact" class="vbtn solid magnetic">Start a project</a>
+      <a href="#work" class="vbtn line magnetic">See our work</a>
     </div>
   </div>
-  <div class="h-fade"></div>
+  <div class="v-foot"><span>Est. 2026</span><span>Malta · Italy · Europe</span></div>
 </header>
 
 <div class="marquee" aria-hidden="true">
@@ -818,23 +755,19 @@ html.lenis,html.lenis body{height:auto}
 
   // hero
   const hw = split(document.getElementById('herotitle'));
-  tl.from(hw, { yPercent: 115, rotate: 4, duration: 1.1, stagger: .05, ease: 'expo.out' }, intro && intro.isConnected ? '-=.55' : 0)
-    .from('.h-pill, .h-sub, .h-ctas .hbtn, .h-proof li, nav .logo, nav .btn.small, nav .burger', { y: 24, opacity: 0, duration: .8, stagger: .06, ease: 'power3.out', clearProps: 'transform,opacity' }, '-=.8')
-    .from('#hframe', { opacity: 0, x: 120, rotateY: -35, duration: 1.6, ease: 'expo.out' }, '-=1.1')
-    .from('#hphone', { opacity: 0, y: 140, rotate: 10, duration: 1.4, ease: 'expo.out' }, '-=1.2');
-  // mini site scrolls inside the laptop on its own
-  gsap.to('#hscroll', { y: () => -(document.getElementById('hscroll').offsetHeight - document.querySelector('.h-site').offsetHeight), duration: 5, ease: 'sine.inOut', yoyo: true, repeat: -1, repeatDelay: 1.2, delay: 2.5 });
-  // mockups follow the mouse a little; spotlight follows the cursor
+  tl.from('#vlogo', { opacity: 0, scale: .85, filter: 'blur(12px)', duration: 1.8, ease: 'expo.out' }, intro && intro.isConnected ? '-=.6' : 0)
+    .from('.v-kicker', { opacity: 0, letterSpacing: '.6em', duration: 1.2, ease: 'power3.out' }, '-=1.3')
+    .from(hw, { yPercent: 115, duration: 1.1, stagger: .045, ease: 'expo.out' }, '-=1.1')
+    .from('.v-sub, .v-ctas .vbtn, .v-foot span, nav .logo, nav .btn.small, nav .burger', { y: 20, opacity: 0, duration: .8, stagger: .06, ease: 'power3.out', clearProps: 'transform,opacity' }, '-=.8');
+  // logo follows the mouse a little
   const heroEl = document.getElementById('hero');
   heroEl.addEventListener('pointermove', e => {
     const r = heroEl.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-    heroEl.style.setProperty('--sx', (e.clientX - r.left) + 'px'); heroEl.style.setProperty('--sy', (e.clientY - r.top) + 'px');
-    gsap.to('#hframe', { rotateY: -14 + x * 10, rotateX: 6 - y * 8, duration: .8, ease: 'power3.out', overwrite: 'auto' });
-    gsap.to('#hphone', { x: x * 26, y: y * 20, duration: .8, ease: 'power3.out', overwrite: 'auto' });
+    gsap.to('#vlogo', { x: x * 24, y: y * 18, rotate: x * 3, duration: 1, ease: 'power3.out', overwrite: 'auto' });
   });
-  // scroll: copy drifts up, devices lift
-  gsap.to('.h-copy', { yPercent: -18, opacity: .3, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('.h-shot', { yPercent: -10, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+  // scroll: logo and text drift apart and fade
+  gsap.to('#vlogo', { yPercent: -40, scale: .9, opacity: .2, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('.v-center > :not(#vlogo)', { yPercent: -25, opacity: .25, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
 
   // section headings
   document.querySelectorAll('h2.split').forEach(h => {
