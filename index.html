@@ -205,9 +205,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .split-word{display:inline-block;will-change:transform}
 
 /* ===== work showcase ===== */
-#work{padding:130px 0 0;overflow:hidden}
+#work{padding:130px 0 60px;overflow:hidden}
 .work-pin{position:relative}
-.work-track{display:flex;gap:4vw;padding:20px 6vw 120px;width:max-content}
+.work-pin{overflow:hidden}
+.work-track{display:flex;gap:4vw;padding:20px 0 40px;width:max-content;touch-action:pan-y;user-select:none;cursor:grab}
 .project{flex:none;width:min(78vw,980px);display:grid;grid-template-columns:1fr;gap:26px}
 .project-stage{position:relative;height:min(52vw,520px)}
 .laptop{position:absolute;left:0;top:0;width:86%;}
@@ -241,7 +242,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .project-meta .tags{display:flex;gap:8px;flex-wrap:wrap}
 .project-meta .tags span{font-size:.78rem;padding:6px 12px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
 .concept-note{color:var(--muted);font-size:.85rem}
-.work-progress{position:absolute;left:6vw;right:6vw;bottom:60px;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.project{opacity:.35;transition:opacity .8s}.project.active{opacity:1}
+.work-controls{display:flex;align-items:center;gap:18px;width:min(1180px,92vw);margin:10px auto 0}
+.work-progress{flex:1;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.work-dots{display:flex;gap:8px}
+.work-dots button{width:9px;height:9px;border-radius:50%;border:0;background:var(--line);cursor:pointer;transition:background .3s,transform .3s}
+.work-dots button.on{background:var(--lilac);transform:scale(1.3)}
+.wbtn{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--silver);font-size:1.1rem;cursor:pointer;transition:background .3s,border-color .3s}
+.wbtn:hover{background:var(--violet);border-color:transparent}
 .work-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--lilac))}
 
 /* ===== photo band ===== */
@@ -292,10 +300,9 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 
 @media (max-width:900px){
-  .work-track{flex-direction:column;width:auto;padding:10px 4vw 40px;gap:90px}
-  .project{width:100%}
+  .project{width:86vw}
   .project-stage{height:62vw}
-  .work-progress{display:none}
+  .wbtn{width:40px;height:40px}
   .steps .pline{left:47px}
 }
 @media (prefers-reduced-motion:reduce){#intro{display:none}}
@@ -387,7 +394,7 @@ html.lenis,html.lenis body{height:auto}
     </div>
   </div>
 
-  <div class="gallery-wrap"><div class="gallery" id="gallery"><figure><img src="https://images.unsplash.com/photo-1567880905822-56f8e06fe630?w=700&q=70&auto=format&fit=crop" alt="Cafés" loading="lazy"><figcaption>Cafés</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=700&q=70&auto=format&fit=crop" alt="Barbers" loading="lazy"><figcaption>Barbers</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=700&q=70&auto=format&fit=crop" alt="Salons" loading="lazy"><figcaption>Salons</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=700&q=70&auto=format&fit=crop" alt="Boutiques" loading="lazy"><figcaption>Boutiques</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1736531966511-181b82f3c238?w=700&q=70&auto=format&fit=crop" alt="Restaurants" loading="lazy"><figcaption>Restaurants</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1511081692775-05d0f180a065?w=700&q=70&auto=format&fit=crop" alt="Bars" loading="lazy"><figcaption>Bars</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=700&q=70&auto=format&fit=crop" alt="Beauty" loading="lazy"><figcaption>Beauty</figcaption></figure></div></div>
+  <div class="gallery-wrap"><div class="gallery" id="gallery"><figure><img src="https://images.unsplash.com/photo-1567880905822-56f8e06fe630?w=700&q=70&auto=format&fit=crop" alt="Cafés" loading="lazy"><figcaption>Cafés</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=700&q=70&auto=format&fit=crop" alt="Barbers" loading="lazy"><figcaption>Barbers</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=700&q=70&auto=format&fit=crop" alt="Salons" loading="lazy"><figcaption>Salons</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=700&q=70&auto=format&fit=crop" alt="Boutiques" loading="lazy"><figcaption>Boutiques</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1736531966511-181b82f3c238?w=700&q=70&auto=format&fit=crop" alt="Restaurants" loading="lazy"><figcaption>Restaurants</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1511081692775-05d0f180a065?w=700&q=70&auto=format&fit=crop" alt="Bars" loading="lazy"><figcaption>Bars</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=700&q=70&auto=format&fit=crop" alt="Beauty" loading="lazy"><figcaption>Beauty</figcaption></figure><figure aria-hidden="true"><img src="https://images.unsplash.com/photo-1567880905822-56f8e06fe630?w=700&q=70&auto=format&fit=crop" alt="Cafés" loading="lazy"><figcaption>Cafés</figcaption></figure><figure aria-hidden="true"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=700&q=70&auto=format&fit=crop" alt="Barbers" loading="lazy"><figcaption>Barbers</figcaption></figure><figure aria-hidden="true"><img src="https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=700&q=70&auto=format&fit=crop" alt="Salons" loading="lazy"><figcaption>Salons</figcaption></figure><figure aria-hidden="true"><img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=700&q=70&auto=format&fit=crop" alt="Boutiques" loading="lazy"><figcaption>Boutiques</figcaption></figure><figure aria-hidden="true"><img src="https://images.unsplash.com/photo-1736531966511-181b82f3c238?w=700&q=70&auto=format&fit=crop" alt="Restaurants" loading="lazy"><figcaption>Restaurants</figcaption></figure><figure aria-hidden="true"><img src="https://images.unsplash.com/photo-1511081692775-05d0f180a065?w=700&q=70&auto=format&fit=crop" alt="Bars" loading="lazy"><figcaption>Bars</figcaption></figure><figure aria-hidden="true"><img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=700&q=70&auto=format&fit=crop" alt="Beauty" loading="lazy"><figcaption>Beauty</figcaption></figure></div></div>
 </section>
 
 <section id="services">
@@ -445,7 +452,7 @@ html.lenis,html.lenis body{height:auto}
         <div class="project-meta"><div><span class="label" style="margin-bottom:8px">Boutique · Rome</span><h3>Atelier Nove</h3><p>Lookbook, store location and a direct line to message about stock.</p></div><div class="tags"><span>Lookbook</span><span>Location</span><span>Contact</span></div></div>
       </article>
     </div>
-    <div class="work-progress"><i id="workbar"></i></div>
+    <div class="work-controls"><button class="wbtn" id="workprev" aria-label="Previous design">←</button><div class="work-dots" id="workdots"></div><div class="work-progress"><i id="workbar"></i></div><button class="wbtn" id="worknext" aria-label="Next design">→</button></div>
   </div>
 </section>
 
@@ -630,8 +637,11 @@ html.lenis,html.lenis body{height:auto}
   gsap.from('.brand-card', { rotateX: 25, rotateY: -12, scale: .85, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.brand-card', start: 'top 85%' } });
   const gal = document.getElementById('gallery');
   if (gal) {
-    gsap.fromTo(gal, { x: () => innerWidth * 0.15 }, { x: () => -(gal.scrollWidth - innerWidth * 0.85), ease: 'none', scrollTrigger: { trigger: gal, start: 'top bottom', end: 'bottom top', scrub: 1, invalidateOnRefresh: true } });
-    gal.querySelectorAll('figure').forEach((f, i) => gsap.from(f, { y: 80, opacity: 0, rotate: i % 2 ? 3 : -3, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: gal, start: 'top 90%' }, delay: i * .06 }));
+    let gx = 0, gboost = 0, paused = false;
+    gal.addEventListener('pointerenter', () => paused = true); gal.addEventListener('pointerleave', () => paused = false);
+    ScrollTrigger.create({ onUpdate: self => { gboost = Math.min(Math.abs(self.getVelocity()) / 150, 14); } });
+    gsap.ticker.add(() => { const half = gal.scrollWidth / 2; gx -= (paused ? 0.15 : 0.8) + gboost; gboost *= 0.93; if (gx <= -half) gx += half; gal.style.transform = `translateX(${gx}px)`; });
+    gsap.from(gal.querySelectorAll('figure'), { y: 80, opacity: 0, duration: 1.2, stagger: .05, ease: 'expo.out', scrollTrigger: { trigger: gal, start: 'top 90%' } });
   }
 
   // services cards flip in
@@ -640,25 +650,43 @@ html.lenis,html.lenis body{height:auto}
     gsap.from(c, { rotateX: -55, y: 80, opacity: 0, transformOrigin: '50% 0%', duration: 1.2, ease: 'expo.out', delay: (i % 3) * .1, scrollTrigger: { trigger: c, start: 'top 90%' } });
   });
 
-  // work: horizontal pin on desktop
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 901px)', () => {
-    const wt = document.getElementById('worktrack'), bar = document.getElementById('workbar');
-    const dist = () => wt.scrollWidth - innerWidth;
-    const tw = gsap.to(wt, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#workpin', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1, onUpdate: s => bar.style.width = (s.progress * 100) + '%' } });
-    wt.querySelectorAll('.project').forEach(p => {
-      gsap.from(p.querySelector('.phone'), { y: 120, rotate: 8, opacity: 0, ease: 'power2.out', scrollTrigger: { trigger: p, containerAnimation: tw, start: 'left 85%', end: 'left 40%', scrub: true } });
-      gsap.from(p.querySelector('.laptop'), { rotateY: 18, scale: .9, transformPerspective: 1200, ease: 'power2.out', scrollTrigger: { trigger: p, containerAnimation: tw, start: 'left 100%', end: 'left 30%', scrub: true } });
-      p.querySelectorAll('.mini-scroll').forEach(m => gsap.to(m, { yPercent: -28, ease: 'none', scrollTrigger: { trigger: p, containerAnimation: tw, start: 'left 60%', end: 'right 20%', scrub: true } }));
-    });
-  });
-  mm.add('(max-width: 900px)', () => {
-    document.querySelectorAll('.project').forEach(p => {
-      gsap.from(p.querySelector('.laptop'), { y: 60, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: p, start: 'top 85%' } });
-      gsap.from(p.querySelector('.phone'), { y: 100, x: 30, rotate: 8, opacity: 0, duration: 1.2, delay: .15, ease: 'expo.out', scrollTrigger: { trigger: p, start: 'top 85%' } });
-      p.querySelectorAll('.mini-scroll').forEach(m => gsap.to(m, { yPercent: -28, ease: 'none', scrollTrigger: { trigger: p, start: 'top 70%', end: 'bottom 20%', scrub: true } }));
-    });
-  });
+  // work: auto-playing carousel
+  (() => {
+    const wt = document.getElementById('worktrack'), bar = document.getElementById('workbar'), dots = document.getElementById('workdots');
+    const cards = [...wt.querySelectorAll('.project')]; let i = 0, timer, prog;
+    cards.forEach((_, k) => { const b = document.createElement('button'); b.setAttribute('aria-label', 'Show design ' + (k + 1)); b.onclick = () => go(k, true); dots.appendChild(b); });
+    const offset = k => cards[k].offsetLeft - (wt.parentElement.clientWidth - cards[k].offsetWidth) / 2;
+    function go(k, user) {
+      i = (k + cards.length) % cards.length;
+      gsap.to(wt, { x: -offset(i), duration: 1.1, ease: 'expo.inOut' });
+      cards.forEach((c, n) => c.classList.toggle('active', n === i));
+      [...dots.children].forEach((d, n) => d.classList.toggle('on', n === i));
+      const c = cards[i];
+      gsap.fromTo(c.querySelector('.phone'), { y: 70, rotate: 6, opacity: 0 }, { y: 0, rotate: 0, opacity: 1, duration: 1.2, delay: .35, ease: 'expo.out' });
+      gsap.fromTo(c.querySelector('.laptop'), { rotateY: 14, scale: .94, transformPerspective: 1200 }, { rotateY: 0, scale: 1, duration: 1.3, ease: 'expo.out' });
+      restart();
+    }
+    function restart() {
+      clearTimeout(timer); prog && prog.kill();
+      bar.style.width = '0%';
+      prog = gsap.to(bar, { width: '100%', duration: 5, ease: 'none' });
+      timer = setTimeout(() => go(i + 1), 5000);
+    }
+    document.getElementById('workprev').onclick = () => go(i - 1, true);
+    document.getElementById('worknext').onclick = () => go(i + 1, true);
+    // swipe
+    let sx = null;
+    wt.addEventListener('pointerdown', e => sx = e.clientX);
+    addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1), true); });
+    // pause while hovered
+    wt.addEventListener('pointerenter', () => { clearTimeout(timer); prog && prog.pause(); });
+    wt.addEventListener('pointerleave', () => restart());
+    // mini-sites scroll by themselves inside the screens
+    wt.querySelectorAll('.mini-scroll').forEach((m, n) => gsap.to(m, { yPercent: -30, duration: 4, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: n * .3 }));
+    addEventListener('resize', () => gsap.set(wt, { x: -offset(i) }));
+    ScrollTrigger.create({ trigger: '#work', start: 'top 70%', once: true, onEnter: () => go(0) });
+    gsap.set(wt, { x: -offset(0) });
+  })();
 
   // photo band: grow open + parallax
   gsap.fromTo('#bandbox', { clipPath: 'inset(12% 18% 12% 18% round 30px)' }, { clipPath: 'inset(0% 0% 0% 0% round 30px)', ease: 'none', scrollTrigger: { trigger: '#bandbox', start: 'top 95%', end: 'top 20%', scrub: true } });
