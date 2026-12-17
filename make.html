@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07061a">
+<title>2AM · Preview maker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:#07061a;color:#e4e4ec;min-height:100vh;padding:28px 18px 60px;
+  background-image:radial-gradient(circle at 20% 0%,rgba(90,66,230,.35),transparent 50%),radial-gradient(circle at 100% 100%,rgba(43,29,134,.6),transparent 50%)}
+.box{max-width:480px;margin:0 auto}
+h1{font-family:"Space Grotesk";font-size:1.9rem;letter-spacing:-.02em;margin:18px 0 6px}
+.sub{color:#a49cb8;font-size:.95rem;margin-bottom:26px}
+label{display:block;font-size:.8rem;color:#b4a6ff;letter-spacing:.06em;text-transform:uppercase;margin:18px 0 8px}
+input,select{width:100%;padding:15px 16px;border-radius:14px;border:1px solid rgba(180,166,255,.2);background:rgba(255,255,255,.04);color:#e4e4ec;font:inherit;font-size:1rem;outline:none}
+input:focus,select:focus{border-color:#b4a6ff}
+select option{background:#0e0b2c}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font-size:.78rem;color:#7d7594;margin-top:6px}
+.out{margin-top:28px;padding:18px;border-radius:18px;border:1px solid rgba(180,166,255,.25);background:rgba(255,255,255,.03);display:none}
+.out.show{display:block;animation:pop .4s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.link{font-size:.82rem;word-break:break-all;color:#a49cb8;margin-bottom:14px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:14px;border:0;font:inherit;font-weight:500;cursor:pointer;background:#5a42e6;color:#fff;text-decoration:none}
+.btn.ghost{background:transparent;border:1px solid rgba(180,166,255,.3);color:#e4e4ec}
+.btn.wa{background:#25d366;grid-column:span 2}
+.btn.main{width:100%;margin-top:26px;padding:16px;font-size:1.02rem}
+svg.logo{height:28px;color:#e4e4ec}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#e4e4ec;color:#07061a;padding:10px 18px;border-radius:99px;font-size:.9rem;transition:transform .3s}
+.toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="box">
+  <svg class="logo" viewBox="0 0 624 525" aria-label="2AM"><path fill="currentColor" fill-rule="evenodd" id="lp"/></svg>
+  <h1>Preview maker</h1>
+  <p class="sub">Make a sample website for a business in seconds, then send them the link.</p>
+
+  <form id="f">
+    <label for="n">Business name</label>
+    <input id="n" required placeholder="e.g. Café Rubino" autocomplete="off">
+    <div class="row">
+      <div>
+        <label for="t">Type</label>
+        <select id="t">
+          <option value="cafe">Café</option><option value="restaurant">Restaurant</option><option value="barber">Barber</option>
+          <option value="salon">Hair salon</option><option value="boutique">Boutique</option><option value="other">Other</option>
+        </select>
+      </div>
+      <div>
+        <label for="l">Language</label>
+        <select id="l"><option value="en">English</option><option value="it">Italiano</option></select>
+      </div>
+    </div>
+    <label for="c">Town / city</label>
+    <input id="c" placeholder="e.g. Sliema" autocomplete="off">
+    <label for="w">Their WhatsApp (optional)</label>
+    <input id="w" type="tel" placeholder="e.g. +356 9912 3456" autocomplete="off">
+    <p class="hint">Adds a WhatsApp button to their preview. Leave empty if you don't have it.</p>
+    <label for="a">Brand colour (optional)</label>
+    <input id="a" type="color" value="#000000" style="height:52px;padding:6px">
+    <p class="hint">Leave black to use the default colour for that type of business.</p>
+    <button class="btn main" type="submit">Create preview ✦</button>
+  </form>
+
+  <div class="out" id="out">
+    <div class="link" id="link"></div>
+    <div class="btns">
+      <a class="btn" id="open" target="_blank" rel="noopener">Open preview</a>
+      <button class="btn ghost" id="copy" type="button">Copy link</button>
+      <a class="btn wa" id="send" target="_blank" rel="noopener">Send on WhatsApp</a>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast">Link copied</div>
+<script type="text/plain" id="monod">M432 53L423 41L413 32L402 23L391 16L372 7L359 3L345 1L332 0L318 1L298 5L285 10L272 16L255 27L245 36L236 46L226 61L216 47L207 37L197 28L186 20L174 13L162 8L149 4L135 2L122 1L108 2L94 4L81 8L69 13L57 20L41 32L31 42L22 53L12 70L5 89L2 102L0 123L0 210L34 210L34 123L35 108L39 94L43 85L47 76L56 65L63 58L75 49L88 42L97 39L107 37L122 35L136 37L146 39L155 42L168 49L176 54L183 61L190 68L196 76L202 89L206 99L208 113L209 123L209 274L0 274L0 514L193 514L193 480L34 480L34 308L209 308L209 403L210 416L212 430L218 449L228 468L240 484L250 494L266 506L285 516L304 522L318 524L332 525L345 524L359 522L378 516L397 506L413 494L423 484L431 473L442 455L449 436L453 416L454 403L454 102L454 94L456 87L459 76L464 66L471 57L480 49L489 42L500 38L511 35L522 34L533 35L544 38L555 42L564 49L573 57L580 66L585 76L588 87L590 94L590 102L590 497L624 497L624 102L623 90L621 79L616 63L608 48L602 38L594 30L581 19L571 13L556 6L539 1L528 0L516 0L499 2L488 6L473 13L463 19L450 30L439 43L432 53ZM244 108L246 98L250 89L254 80L259 72L269 60L276 54L284 48L293 43L302 39L317 36L327 34L336 34L346 36L361 39L370 43L379 48L390 57L397 64L404 72L409 80L413 89L418 103L419 113L420 123L420 223L243 223L243 123L244 108ZM420 257L420 407L419 417L417 427L413 436L406 449L401 458L394 465L383 475L374 480L365 484L351 489L336 491L327 491L317 490L307 487L298 484L284 477L276 472L269 465L262 458L257 449L250 436L246 427L244 417L243 402L243 257L420 257Z</script>
+<script>
+document.getElementById('lp').setAttribute('d', document.getElementById('monod').textContent.trim());
+const $ = id => document.getElementById(id);
+const base = location.href.replace(/make\.html.*$/, 'preview.html');
+$('f').addEventListener('submit', e => {
+  e.preventDefault();
+  const p = new URLSearchParams({ n: $('n').value.trim(), t: $('t').value, c: $('c').value.trim() || 'Malta', l: $('l').value });
+  const w = $('w').value.replace(/[^\d]/g, ''); if (w) p.set('w', w);
+  const a = $('a').value; if (a && a !== '#000000') p.set('a', a.slice(1));
+  const url = base + '?' + p.toString();
+  $('link').textContent = url; $('open').href = url;
+  const it = $('l').value === 'it';
+  const msg = it
+    ? `Ciao! Ho creato un'anteprima gratuita di come potrebbe essere il sito di ${$('n').value.trim()}: ${url}\n\nSe vi piace, possiamo renderlo realtà. – 2AM`
+    : `Hi! I made a free preview of what a website for ${$('n').value.trim()} could look like: ${url}\n\nIf you like it, we can make it real. – Safi, 2AM`;
+  $('send').href = (w ? `https://wa.me/${w}` : 'https://wa.me/') + '?text=' + encodeURIComponent(msg);
+  $('out').classList.add('show'); $('out').scrollIntoView({ behavior: 'smooth' });
+});
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('link').textContent); } catch (e) { const r = document.createRange(); r.selectNode($('link')); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand('copy'); }
+  $('toast').classList.add('show'); setTimeout(() => $('toast').classList.remove('show'), 1600);
+};
+</script>
+</body>
+</html>
