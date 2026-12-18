@@ -69,7 +69,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 #hero .v-bg{position:absolute;inset:-4%;background:#1b1360 url(assets/velvet.jpg) center/cover;animation:drift 28s ease-in-out infinite alternate;will-change:transform}
 @keyframes drift{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.12) translate(-1.5%,1%)}}
 #hero::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 42%,rgba(27,19,96,0) 15%,rgba(10,7,40,.78) 85%)}
-#hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:140px;z-index:1;background:linear-gradient(180deg,transparent,var(--bg))}
+#hero::after{display:none}
 .v-center{position:relative;z-index:2;text-align:center;width:min(1000px,92vw);margin:0 auto}
 .v-logo{width:min(30vw,300px);aspect-ratio:1;margin:0 auto;background:url(assets/2am-logo.jpg) center/150% no-repeat;border-radius:50%;will-change:transform;
   -webkit-mask-image:radial-gradient(circle,#000 52%,transparent 72%);mask-image:radial-gradient(circle,#000 52%,transparent 72%)}
@@ -155,6 +155,18 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 }
 @media (max-width:560px){.h-pill .long{display:none}.h-pill .short{display:inline}.h-proof{gap:14px}}
 
+
+/* showcase: same velvet as the first screen */
+#showcase{color:#ecebf3}
+#showcase .sv-bg{position:absolute;inset:-4%;background:#1b1360 url(assets/velvet.jpg) center/cover;transform:scaleY(-1)}
+#showcase::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(27,19,96,0) 15%,rgba(10,7,40,.78) 85%)}
+#showcase .h-spot{z-index:1}
+#showcase .h-layout{z-index:2}
+#showcase .h-fade{z-index:2}
+#showcase .h-pill{background:rgba(10,7,40,.35);border-color:rgba(236,235,243,.22)}
+#showcase .h-sub{color:rgba(236,235,243,.8)}
+#showcase .h-proof{color:rgba(236,235,243,.65)}
+#showcase .hbtn.ghost{border-color:rgba(236,235,243,.35);background:rgba(10,7,40,.25)}
 /* marquee */
 .marquee{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;background:var(--bg2)}
 .marquee-track{display:flex;gap:56px;width:max-content;animation:marquee 32s linear infinite;font-family:"Space Grotesk";font-size:1.35rem;color:var(--muted);white-space:nowrap}
@@ -639,7 +651,7 @@ html.lenis,html.lenis body{height:auto}
 </header>
 
 <section id="showcase">
-  <div class="h-bg"><div class="h-grid"></div><div class="h-glow h-g1"></div><div class="h-glow h-g2"></div><div class="h-spot"></div></div>
+  <div class="sv-bg" aria-hidden="true"></div><div class="h-spot" aria-hidden="true"></div>
   <div class="h-layout">
     <div class="h-copy">
       <a class="h-pill" href="#work"><span class="dot"></span><span class="long">Now taking projects in Malta &amp; Italy</span><span class="short">Taking new projects</span><span class="arr">See work →</span></a>
