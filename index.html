@@ -385,6 +385,64 @@ html.lenis,html.lenis body{height:auto}
 }
 @media (prefers-reduced-motion:reduce){#intro{display:none}}
 
+
+/* service cards with pictures */
+.services .card{padding:0;display:flex;flex-direction:column}
+.services .cbody{padding:24px 28px 30px}
+.services .chead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.services .card .ico{width:40px;height:40px;border-radius:12px;margin:0;display:grid;place-items:center;color:var(--lilac);animation:none;
+  background:linear-gradient(135deg,rgba(90,66,230,.28),rgba(43,29,134,.35));border:1px solid var(--line)}
+.services .card .ico svg{width:20px;height:20px}
+.services .card .num{position:static}
+.pic{position:relative;height:190px;margin:10px 10px 0;border-radius:16px;overflow:hidden;background:#141130 center/cover no-repeat;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,6,26,.05),rgba(7,6,26,.45));pointer-events:none}
+.card:hover .pic{transform:scale(1.02)}
+.pic > *{position:relative;z-index:1;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s}
+.card:not(.in) .pic > *{opacity:0;transform:translateY(18px)}
+.card.in .pic > *:nth-child(2){transition-delay:.15s}.card.in .pic > *:nth-child(3){transition-delay:.3s}.card.in .pic > *:nth-child(4){transition-delay:.45s}
+/* 1 browser */
+.p1{background:radial-gradient(circle at 30% 20%,rgba(90,66,230,.45),transparent 60%),#16123a;display:grid;place-items:end center}
+.m-browser{width:82%;height:84%;border-radius:10px 10px 0 0;background:#f5f1ea;overflow:hidden;box-shadow:0 20px 40px -15px #000}
+.m-bar{display:flex;gap:4px;padding:7px 9px;background:#e6e0d6}.m-bar i{width:6px;height:6px;border-radius:50%;background:#c8c0b4}
+.m-hero{height:62%;background-size:cover;background-position:center;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:10px 12px;color:#fff}
+.m-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.55))}
+.m-hero *{position:relative}.m-hero b{font-family:Georgia,serif;font-size:1rem}.m-hero span{align-self:flex-start;margin-top:4px;font-size:.55rem;background:#c4743c;padding:3px 8px;border-radius:99px}
+.m-lines{padding:8px 12px}.m-lines u{display:block;height:5px;border-radius:3px;background:rgba(0,0,0,.12);margin-bottom:5px;text-decoration:none}.m-lines u:nth-child(1){width:70%}.m-lines u:nth-child(2){width:90%}.m-lines u:nth-child(3){width:50%}
+/* 2 brand */
+.swatches{position:absolute;left:14px;bottom:14px;display:flex;gap:6px}
+.swatches i{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.85);box-shadow:0 6px 14px -4px rgba(0,0,0,.6)}
+.aa{position:absolute;right:14px;top:14px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.92);color:#1a1a1a;font-family:Georgia,serif;font-size:1.7rem;line-height:1;text-align:center}
+.aa small{display:block;font-family:Inter,sans-serif;font-size:.55rem;letter-spacing:.08em;color:#777;margin-top:4px}
+/* 3 google-ready */
+.p3{background:#eef0ec}
+.p3::after{display:none}
+.map{position:absolute;inset:0;background:
+  linear-gradient(90deg,transparent 48%,#fff 48% 52%,transparent 52%) 0 0/120px 120px,
+  linear-gradient(0deg,transparent 48%,#fff 48% 52%,transparent 52%) 0 0/120px 120px,
+  linear-gradient(35deg,transparent 46%,#ffe8a8 46% 49%,transparent 49%),#e7ecdf;opacity:.9}
+.pin{position:absolute!important;left:80%;top:30%;z-index:2!important;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg)!important;background:#5a42e6;box-shadow:0 6px 12px -3px rgba(0,0,0,.4)}
+.pin::after{content:"";position:absolute;inset:6px;border-radius:50%;background:#fff}
+.sbar{position:absolute!important;left:14px;right:14px;top:14px;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:99px;background:#fff;color:#444;font-size:.78rem;box-shadow:0 6px 16px -6px rgba(0,0,0,.3)}
+.sbar svg{width:15px;height:15px;color:#888}
+.result{position:absolute!important;left:14px;right:40px;bottom:14px;padding:10px 13px;border-radius:12px;background:#fff;color:#222;box-shadow:0 10px 24px -8px rgba(0,0,0,.35)}
+.result small{display:block;font-size:.62rem;color:#3c7a3c}.result b{display:block;font-size:.82rem;color:#2a3fb0;font-weight:600;margin:2px 0}.result span{font-size:.66rem;color:#666}
+/* 4 chat */
+.bub{position:absolute!important;max-width:72%;padding:8px 12px;border-radius:14px;font-size:.74rem;line-height:1.35;box-shadow:0 8px 18px -8px rgba(0,0,0,.5)}
+.bub.in1{left:14px;top:16px;background:#fff;color:#222;border-bottom-left-radius:4px}
+.bub.out1{right:14px;top:66px;background:#d8fdd2;color:#1d3b17;border-bottom-right-radius:4px}
+.bookbtn{position:absolute!important;left:14px;bottom:14px;padding:8px 16px;border-radius:99px;background:#25d366;color:#fff;font-size:.74rem;font-weight:600}
+/* 5 domain */
+.urlbar{position:absolute!important;left:50%;top:50%;transform:translate(-50%,-50%)!important;display:flex;align-items:center;gap:9px;padding:11px 16px;border-radius:12px;background:rgba(255,255,255,.95);color:#222;font-size:.9rem;font-weight:500;box-shadow:0 14px 30px -10px rgba(0,0,0,.6);white-space:nowrap}
+.card:not(.in) .urlbar{transform:translate(-50%,-30%)!important}
+.urlbar svg{width:15px;height:15px;color:#2f9e44}
+.urlbar em{font-style:normal;font-size:.65rem;padding:3px 8px;border-radius:99px;background:#e6f6ea;color:#2f9e44}
+/* 6 updates */
+.toast{position:absolute!important;right:14px;display:flex;gap:10px;align-items:center;padding:9px 13px;border-radius:12px;background:rgba(255,255,255,.95);color:#222;box-shadow:0 12px 26px -10px rgba(0,0,0,.6);min-width:62%}
+.toast{top:18px}.toast.t2{top:auto;bottom:18px;right:auto;left:14px}
+.toast .tick{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#5a42e6;color:#fff;font-size:.7rem;flex:none}
+.toast b{display:block;font-size:.74rem}.toast small{font-size:.62rem;color:#777}
+@media (max-width:720px){.pic{height:200px}}
+
 /* responsive */
 @media (max-width:980px){
   .services,.features{grid-template-columns:1fr 1fr}
@@ -645,12 +703,12 @@ html.lenis,html.lenis body{height:auto}
       <p class="reveal d2">One clear page that tells people who you are, what you offer and how to reach you. No clutter, no confusion.</p>
     </div>
     <div class="services">
-      <div class="card tilt reveal"><span class="num">01</span><div class="ico">✦</div><h3>One-page websites</h3><p>A custom-designed page with your story, services, photos, opening hours, map and contact buttons.</p></div>
-      <div class="card tilt reveal d1"><span class="num">02</span><div class="ico">◐</div><h3>Brand &amp; visuals</h3><p>Colours, type and layout that match your shop and make you look like the premium choice.</p></div>
-      <div class="card tilt reveal d2"><span class="num">03</span><div class="ico">⌁</div><h3>Google-ready</h3><p>Set up so you show up in search and on Google Maps, with fast loading and clean structure.</p></div>
-      <div class="card tilt reveal"><span class="num">04</span><div class="ico">☏</div><h3>WhatsApp &amp; booking</h3><p>One-tap buttons to call, message on WhatsApp, get directions or book an appointment.</p></div>
-      <div class="card tilt reveal d1"><span class="num">05</span><div class="ico">◎</div><h3>Domain &amp; hosting</h3><p>We get you online with your own web address and handle the technical setup for you.</p></div>
-      <div class="card tilt reveal d2"><span class="num">06</span><div class="ico">↻</div><h3>Updates &amp; care</h3><p>New menu, new prices, new photos? Send us a message and we keep your site up to date.</p></div>
+      <div class="card tilt reveal"><div class="pic p1"><div class="m-browser"><div class="m-bar"><i></i><i></i><i></i></div><div class="m-hero" style="background-image:url(https://images.unsplash.com/photo-1567880905822-56f8e06fe630?w=700&q=72&auto=format&fit=crop)"><b>Kafè Lumi</b><span>Book a table</span></div><div class="m-lines"><u></u><u></u><u></u></div></div></div><div class="cbody"><div class="chead"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M4 9h16M9 9v10"/></svg></span><span class="num">01</span></div><h3>One-page websites</h3><p>A custom-designed page with your story, services, photos, opening hours, map and contact buttons.</p></div></div>
+      <div class="card tilt reveal d1"><div class="pic p2" style="background-image:url(https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=700&q=72&auto=format&fit=crop)"><div class="swatches"><i style="background:#6d5b47"></i><i style="background:#f5f1ea"></i><i style="background:#1f1f1f"></i><i style="background:#c9a36b"></i></div><div class="aa">Aa<small>Serif · Sans</small></div></div><div class="cbody"><div class="chead"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.6-1 1.1-1.9-.6-1 .1-2.1 1.2-2.1H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></span><span class="num">02</span></div><h3>Brand &amp; visuals</h3><p>Colours, type and layout that match your shop and make you look like the premium choice.</p></div></div>
+      <div class="card tilt reveal d2"><div class="pic p3"><div class="map"></div><span class="pin"></span><div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>café near me</span></div><div class="result"><small>kafelumi.com</small><b>Kafè Lumi · Café in Valletta</b><span>Open now · Menu · Directions</span></div></div><div class="cbody"><div class="chead"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><span class="num">03</span></div><h3>Google-ready</h3><p>Set up so you show up in search and on Google Maps, with fast loading and clean structure.</p></div></div>
+      <div class="card tilt reveal"><div class="pic p4" style="background-image:url(https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=700&q=72&auto=format&fit=crop)"><div class="bub in1">Hi! Can I book Saturday at 10?</div><div class="bub out1">Yes, see you then ✓</div><span class="bookbtn">Book now</span></div><div class="cbody"><div class="chead"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span><span class="num">04</span></div><h3>WhatsApp &amp; booking</h3><p>One-tap buttons to call, message on WhatsApp, get directions or book an appointment.</p></div></div>
+      <div class="card tilt reveal d1"><div class="pic p5" style="background-image:url(https://images.unsplash.com/photo-1603287208750-496eec1bd190?w=700&q=72&auto=format&fit=crop)"><div class="urlbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>yourbusiness.com</span><em>Live</em></div></div><div class="cbody"><div class="chead"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></span><span class="num">05</span></div><h3>Domain &amp; hosting</h3><p>We get you online with your own web address and handle the technical setup for you.</p></div></div>
+      <div class="card tilt reveal d2"><div class="pic p6" style="background-image:url(https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=700&q=72&auto=format&fit=crop)"><div class="toast"><span class="tick">✓</span><div><b>Prices updated</b><small>Your site is up to date</small></div></div><div class="toast t2"><span class="tick">✓</span><div><b>3 new photos added</b><small>Gallery</small></div></div></div><div class="cbody"><div class="chead"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 21v-5h-5"/></svg></span><span class="num">06</span></div><h3>Updates &amp; care</h3><p>New menu, new prices, new photos? Send us a message and we keep your site up to date.</p></div></div>
     </div>
   </div>
 </section>
@@ -917,6 +975,7 @@ html.lenis,html.lenis body{height:auto}
   // services cards flip in
   gsap.utils.toArray('.services .card').forEach((c, i) => {
     c.classList.remove('reveal');
+    ScrollTrigger.create({ trigger: c, start: 'top 85%', once: true, onEnter: () => setTimeout(() => c.classList.add('in'), 250 + (i % 3) * 100) });
     gsap.from(c, { rotateX: -55, y: 80, opacity: 0, transformOrigin: '50% 0%', duration: 1.2, ease: 'expo.out', delay: (i % 3) * .1, scrollTrigger: { trigger: c, start: 'top 90%' } });
   });
 
