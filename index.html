@@ -20,10 +20,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://2amweb.eu/assets/og.jpg">
 <meta name="theme-color" content="#07061a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%27-120%20-170%20864%20864%27%3E%3Crect%20x%3D%27-120%27%20y%3D%27-170%27%20width%3D%27864%27%20height%3D%27864%27%20rx%3D%27190%27%20fill%3D%27%232b1d86%27/%3E%3Cpath%20d%3D%27M432%2053L423%2041L413%2032L402%2023L391%2016L372%207L359%203L345%201L332%200L318%201L298%205L285%2010L272%2016L255%2027L245%2036L236%2046L226%2061L216%2047L207%2037L197%2028L186%2020L174%2013L162%208L149%204L135%202L122%201L108%202L94%204L81%208L69%2013L57%2020L41%2032L31%2042L22%2053L12%2070L5%2089L2%20102L0%20123L0%20210L34%20210L34%20123L35%20108L39%2094L43%2085L47%2076L56%2065L63%2058L75%2049L88%2042L97%2039L107%2037L122%2035L136%2037L146%2039L155%2042L168%2049L176%2054L183%2061L190%2068L196%2076L202%2089L206%2099L208%20113L209%20123L209%20274L0%20274L0%20514L193%20514L193%20480L34%20480L34%20308L209%20308L209%20403L210%20416L212%20430L218%20449L228%20468L240%20484L250%20494L266%20506L285%20516L304%20522L318%20524L332%20525L345%20524L359%20522L378%20516L397%20506L413%20494L423%20484L431%20473L442%20455L449%20436L453%20416L454%20403L454%20102L454%2094L456%2087L459%2076L464%2066L471%2057L480%2049L489%2042L500%2038L511%2035L522%2034L533%2035L544%2038L555%2042L564%2049L573%2057L580%2066L585%2076L588%2087L590%2094L590%20102L590%20497L624%20497L624%20102L623%2090L621%2079L616%2063L608%2048L602%2038L594%2030L581%2019L571%2013L556%206L539%201L528%200L516%200L499%202L488%206L473%2013L463%2019L450%2030L439%2043L432%2053ZM244%20108L246%2098L250%2089L254%2080L259%2072L269%2060L276%2054L284%2048L293%2043L302%2039L317%2036L327%2034L336%2034L346%2036L361%2039L370%2043L379%2048L390%2057L397%2064L404%2072L409%2080L413%2089L418%20103L419%20113L420%20123L420%20223L243%20223L243%20123L244%20108ZM420%20257L420%20407L419%20417L417%20427L413%20436L406%20449L401%20458L394%20465L383%20475L374%20480L365%20484L351%20489L336%20491L327%20491L317%20490L307%20487L298%20484L284%20477L276%20472L269%20465L262%20458L257%20449L250%20436L246%20427L244%20417L243%20402L243%20257L420%20257Z%27%20fill%3D%27%23e4e4ec%27%20fill-rule%3D%27evenodd%27/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/fonts.css">
 <style>
 :root{
   --bg:#07061a; --bg2:#0e0b2c; --velvet:#2b1d86; --violet:#5a42e6; --lilac:#b4a6ff;
@@ -524,6 +522,12 @@ html.lenis,html.lenis body{height:auto}
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
 }
+html{overflow-x:clip}body{overflow-x:clip}
+.openit{margin-top:16px}
+.project:not(.active) .openit{pointer-events:none}
+.site-velvet canvas{position:absolute;inset:-6%;width:112%;height:112%;opacity:0;transition:opacity 1s;animation:drift 28s ease-in-out infinite alternate}
+.site-velvet canvas.on{opacity:1}
+:focus-visible{outline:2px solid var(--lilac);outline-offset:3px}
 </style>
 <script type="application/ld+json">
 {
@@ -678,11 +682,11 @@ html.lenis,html.lenis body{height:auto}
       <a href="#contact">Contact</a>
     </div>
     <a href="#contact" class="btn small magnetic">Start a project</a>
-    <button class="burger" id="burger" aria-label="Open menu">☰</button>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
   </div>
 </nav>
 
-<div class="site-velvet" aria-hidden="true"><div class="sv-img"></div><div class="sv-veil"></div></div>
+<div class="site-velvet" aria-hidden="true"><div class="sv-img"></div><canvas id="velvet"></canvas><div class="sv-veil"></div></div>
 <div class="velvet-wrap"><div class="vw-bg" aria-hidden="true"></div><div class="vw-shade" aria-hidden="true"></div>
 <header id="hero">
   <div class="v-center">
@@ -715,14 +719,14 @@ html.lenis,html.lenis body{height:auto}
       <div class="h-frame" id="hframe">
         <div class="h-bar"><i></i><i></i><i></i><span>kafelumi.com</span></div>
         <div class="h-site"><div class="h-scroll" id="hscroll">
-          <div class="s-hero" style="background-image:url(https://images.unsplash.com/photo-1567880905822-56f8e06fe630?w=1000&q=72&auto=format&fit=crop)"><div class="s-nav"><b>Kafè Lumi</b><span>About · Menu · Visit</span></div><h4>Coffee &amp; slow mornings</h4><span class="s-btn">Book a table</span></div>
-          <div class="s-row"><i style="background-image:url(https://images.unsplash.com/photo-1511081692775-05d0f180a065?w=400&q=72&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=400&q=72&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1567880905822-56f8e06fe630?w=400&q=72&auto=format&fit=crop)"></i></div>
+          <div class="s-hero" style="background-image:url(assets/img/cafe-1600.webp)"><div class="s-nav"><b>Kafè Lumi</b><span>About · Menu · Visit</span></div><h4>Coffee &amp; slow mornings</h4><span class="s-btn">Book a table</span></div>
+          <div class="s-row"><i style="background-image:url(assets/img/bar-700.webp)"></i><i style="background-image:url(assets/img/room-700.webp)"></i><i style="background-image:url(assets/img/cafe-700.webp)"></i></div>
           <div class="s-lines"><u style="width:62%"></u><u style="width:88%"></u><u style="width:46%"></u></div>
         </div></div>
       </div>
       <div class="h-phone" id="hphone"><div class="p-screen">
-        <div class="p-hero" style="background-image:url(https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=400&q=72&auto=format&fit=crop)"><b>Studio Rosa</b><span class="p-btn">Book now</span></div>
-        <div class="p-row"><i style="background-image:url(https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=200&q=72&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=200&q=72&auto=format&fit=crop)"></i></div>
+        <div class="p-hero" style="background-image:url(assets/img/hair-700.webp)"><b>Studio Rosa</b><span class="p-btn">Book now</span></div>
+        <div class="p-row"><i style="background-image:url(assets/img/salon-700.webp)"></i><i style="background-image:url(assets/img/hair-700.webp)"></i></div>
       </div></div>
     </div>
   </div>
@@ -754,7 +758,7 @@ html.lenis,html.lenis body{height:auto}
     </div>
   </div>
 
-  <div class="gallery-wrap"><div class="gallery" id="gallery"><figure><img src="https://images.unsplash.com/photo-1567880905822-56f8e06fe630?w=700&q=70&auto=format&fit=crop" alt="Cafés" loading="lazy"><figcaption>Cafés</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=700&q=70&auto=format&fit=crop" alt="Barbers" loading="lazy"><figcaption>Barbers</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=700&q=70&auto=format&fit=crop" alt="Salons" loading="lazy"><figcaption>Salons</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=700&q=70&auto=format&fit=crop" alt="Boutiques" loading="lazy"><figcaption>Boutiques</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1736531966511-181b82f3c238?w=700&q=70&auto=format&fit=crop" alt="Restaurants" loading="lazy"><figcaption>Restaurants</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1511081692775-05d0f180a065?w=700&q=70&auto=format&fit=crop" alt="Bars" loading="lazy"><figcaption>Bars</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=700&q=70&auto=format&fit=crop" alt="Beauty" loading="lazy"><figcaption>Beauty</figcaption></figure><figure aria-hidden="true"><img src="https://images.unsplash.com/photo-1567880905822-56f8e06fe630?w=700&q=70&auto=format&fit=crop" alt="Cafés" loading="lazy"><figcaption>Cafés</figcaption></figure><figure aria-hidden="true"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=700&q=70&auto=format&fit=crop" alt="Barbers" loading="lazy"><figcaption>Barbers</figcaption></figure><figure aria-hidden="true"><img src="https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=700&q=70&auto=format&fit=crop" alt="Salons" loading="lazy"><figcaption>Salons</figcaption></figure><figure aria-hidden="true"><img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=700&q=70&auto=format&fit=crop" alt="Boutiques" loading="lazy"><figcaption>Boutiques</figcaption></figure><figure aria-hidden="true"><img src="https://images.unsplash.com/photo-1736531966511-181b82f3c238?w=700&q=70&auto=format&fit=crop" alt="Restaurants" loading="lazy"><figcaption>Restaurants</figcaption></figure><figure aria-hidden="true"><img src="https://images.unsplash.com/photo-1511081692775-05d0f180a065?w=700&q=70&auto=format&fit=crop" alt="Bars" loading="lazy"><figcaption>Bars</figcaption></figure><figure aria-hidden="true"><img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=700&q=70&auto=format&fit=crop" alt="Beauty" loading="lazy"><figcaption>Beauty</figcaption></figure></div></div>
+  <div class="gallery-wrap"><div class="gallery" id="gallery"><figure><img src="assets/img/cafe-700.webp" alt="Cafés" loading="lazy"><figcaption>Cafés</figcaption></figure><figure><img src="assets/img/shave-700.webp" alt="Barbers" loading="lazy"><figcaption>Barbers</figcaption></figure><figure><img src="assets/img/salon-700.webp" alt="Salons" loading="lazy"><figcaption>Salons</figcaption></figure><figure><img src="assets/img/shop-700.webp" alt="Boutiques" loading="lazy"><figcaption>Boutiques</figcaption></figure><figure><img src="assets/img/dinner-700.webp" alt="Restaurants" loading="lazy"><figcaption>Restaurants</figcaption></figure><figure><img src="assets/img/bar-700.webp" alt="Bars" loading="lazy"><figcaption>Bars</figcaption></figure><figure><img src="assets/img/hair-700.webp" alt="Beauty" loading="lazy"><figcaption>Beauty</figcaption></figure><figure aria-hidden="true"><img src="assets/img/cafe-700.webp" alt="Cafés" loading="lazy"><figcaption>Cafés</figcaption></figure><figure aria-hidden="true"><img src="assets/img/shave-700.webp" alt="Barbers" loading="lazy"><figcaption>Barbers</figcaption></figure><figure aria-hidden="true"><img src="assets/img/salon-700.webp" alt="Salons" loading="lazy"><figcaption>Salons</figcaption></figure><figure aria-hidden="true"><img src="assets/img/shop-700.webp" alt="Boutiques" loading="lazy"><figcaption>Boutiques</figcaption></figure><figure aria-hidden="true"><img src="assets/img/dinner-700.webp" alt="Restaurants" loading="lazy"><figcaption>Restaurants</figcaption></figure><figure aria-hidden="true"><img src="assets/img/bar-700.webp" alt="Bars" loading="lazy"><figcaption>Bars</figcaption></figure><figure aria-hidden="true"><img src="assets/img/hair-700.webp" alt="Beauty" loading="lazy"><figcaption>Beauty</figcaption></figure></div></div>
 </section>
 
 <section id="services">
@@ -764,12 +768,12 @@ html.lenis,html.lenis body{height:auto}
       <p class="reveal d2">One clear page that tells people who you are, what you offer and how to reach you. No clutter, no confusion.</p>
     </div>
     <div class="services">
-      <div class="card tilt reveal"><div class="pic p1"><div class="m-browser"><div class="m-bar"><i></i><i></i><i></i></div><div class="m-hero" style="background-image:url(https://images.unsplash.com/photo-1567880905822-56f8e06fe630?w=700&q=72&auto=format&fit=crop)"><b>Kafè Lumi</b><span>Book a table</span></div><div class="m-lines"><u></u><u></u><u></u></div></div></div><div class="cbody"><div class="chead"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M4 9h16M9 9v10"/></svg></span><span class="num">01</span></div><h3>One-page websites</h3><p>A custom-designed page with your story, services, photos, opening hours, map and contact buttons.</p></div></div>
-      <div class="card tilt reveal d1"><div class="pic p2" style="background-image:url(https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=700&q=72&auto=format&fit=crop)"><div class="swatches"><i style="background:#6d5b47"></i><i style="background:#f5f1ea"></i><i style="background:#1f1f1f"></i><i style="background:#c9a36b"></i></div><div class="aa">Aa<small>Serif · Sans</small></div></div><div class="cbody"><div class="chead"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.6-1 1.1-1.9-.6-1 .1-2.1 1.2-2.1H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></span><span class="num">02</span></div><h3>Brand &amp; visuals</h3><p>Colours, type and layout that match your shop and make you look like the premium choice.</p></div></div>
+      <div class="card tilt reveal"><div class="pic p1"><div class="m-browser"><div class="m-bar"><i></i><i></i><i></i></div><div class="m-hero" style="background-image:url(assets/img/cafe-700.webp)"><b>Kafè Lumi</b><span>Book a table</span></div><div class="m-lines"><u></u><u></u><u></u></div></div></div><div class="cbody"><div class="chead"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M4 9h16M9 9v10"/></svg></span><span class="num">01</span></div><h3>One-page websites</h3><p>A custom-designed page with your story, services, photos, opening hours, map and contact buttons.</p></div></div>
+      <div class="card tilt reveal d1"><div class="pic p2" style="background-image:url(assets/img/shop-700.webp)"><div class="swatches"><i style="background:#6d5b47"></i><i style="background:#f5f1ea"></i><i style="background:#1f1f1f"></i><i style="background:#c9a36b"></i></div><div class="aa">Aa<small>Serif · Sans</small></div></div><div class="cbody"><div class="chead"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.6-1 1.1-1.9-.6-1 .1-2.1 1.2-2.1H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></span><span class="num">02</span></div><h3>Brand &amp; visuals</h3><p>Colours, type and layout that match your shop and make you look like the premium choice.</p></div></div>
       <div class="card tilt reveal d2"><div class="pic p3"><div class="map"></div><span class="pin"></span><div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>café near me</span></div><div class="result"><small>kafelumi.com</small><b>Kafè Lumi · Café in Valletta</b><span>Open now · Menu · Directions</span></div></div><div class="cbody"><div class="chead"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><span class="num">03</span></div><h3>Google-ready</h3><p>Set up so you show up in search and on Google Maps, with fast loading and clean structure.</p></div></div>
-      <div class="card tilt reveal"><div class="pic p4" style="background-image:url(https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=700&q=72&auto=format&fit=crop)"><div class="bub in1">Hi! Can I book Saturday at 10?</div><div class="bub out1">Yes, see you then ✓</div><span class="bookbtn">Book now</span></div><div class="cbody"><div class="chead"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span><span class="num">04</span></div><h3>WhatsApp &amp; booking</h3><p>One-tap buttons to call, message on WhatsApp, get directions or book an appointment.</p></div></div>
-      <div class="card tilt reveal d1"><div class="pic p5" style="background-image:url(https://images.unsplash.com/photo-1603287208750-496eec1bd190?w=700&q=72&auto=format&fit=crop)"><div class="urlbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>yourbusiness.com</span><em>Live</em></div></div><div class="cbody"><div class="chead"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></span><span class="num">05</span></div><h3>Domain &amp; hosting</h3><p>We get you online with your own web address and handle the technical setup for you.</p></div></div>
-      <div class="card tilt reveal d2"><div class="pic p6" style="background-image:url(https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=700&q=72&auto=format&fit=crop)"><div class="toast"><span class="tick">✓</span><div><b>Prices updated</b><small>Your site is up to date</small></div></div><div class="toast t2"><span class="tick">✓</span><div><b>3 new photos added</b><small>Gallery</small></div></div></div><div class="cbody"><div class="chead"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 21v-5h-5"/></svg></span><span class="num">06</span></div><h3>Updates &amp; care</h3><p>New menu, new prices, new photos? Send us a message and we keep your site up to date.</p></div></div>
+      <div class="card tilt reveal"><div class="pic p4" style="background-image:url(assets/img/hair-700.webp)"><div class="bub in1">Hi! Can I book Saturday at 10?</div><div class="bub out1">Yes, see you then ✓</div><span class="bookbtn">Book now</span></div><div class="cbody"><div class="chead"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span><span class="num">04</span></div><h3>WhatsApp &amp; booking</h3><p>One-tap buttons to call, message on WhatsApp, get directions or book an appointment.</p></div></div>
+      <div class="card tilt reveal d1"><div class="pic p5" style="background-image:url(assets/img/sea-700.webp)"><div class="urlbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>yourbusiness.com</span><em>Live</em></div></div><div class="cbody"><div class="chead"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></span><span class="num">05</span></div><h3>Domain &amp; hosting</h3><p>We get you online with your own web address and handle the technical setup for you.</p></div></div>
+      <div class="card tilt reveal d2"><div class="pic p6" style="background-image:url(assets/img/shave-700.webp)"><div class="toast"><span class="tick">✓</span><div><b>Prices updated</b><small>Your site is up to date</small></div></div><div class="toast t2"><span class="tick">✓</span><div><b>3 new photos added</b><small>Gallery</small></div></div></div><div class="cbody"><div class="chead"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 21v-5h-5"/></svg></span><span class="num">06</span></div><h3>Updates &amp; care</h3><p>New menu, new prices, new photos? Send us a message and we keep your site up to date.</p></div></div>
     </div>
   </div>
 </section>
@@ -785,31 +789,31 @@ html.lenis,html.lenis body{height:auto}
     <div class="work-track" id="worktrack">
       <article class="project">
         <div class="project-stage">
-          <div class="laptop"><div class="screen"><div class="mini" style="--acc:#c4743c"><div class="mini-scroll"><div class="mini-nav"><b>Kafè Lumi</b><span>About · Menu · Visit</span></div><div class="mini-hero" style="background-image:url(https://images.unsplash.com/photo-1567880905822-56f8e06fe630?w=900&q=70&auto=format&fit=crop)"><h4>Coffee &amp; slow mornings</h4><span class="pill">Book now</span></div><div class="mini-body"><i style="background-image:url(https://images.unsplash.com/photo-1511081692775-05d0f180a065?w=300&q=70&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=300&q=70&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1567880905822-56f8e06fe630?w=300&q=70&auto=format&fit=crop)"></i></div><div class="mini-lines"><u style="width:70%"></u><u style="width:90%"></u><u style="width:55%"></u></div></div></div></div><div class="base"></div></div>
-          <div class="phone"><div class="mini" style="--acc:#c4743c"><div class="mini-scroll"><div class="mini-nav"><b>Kafè Lumi</b><span>Menu</span></div><div class="mini-hero" style="background-image:url(https://images.unsplash.com/photo-1567880905822-56f8e06fe630?w=500&q=70&auto=format&fit=crop)"><h4>Coffee &amp; slow mornings</h4><span class="pill">Book now</span></div><div class="mini-body"><i style="background-image:url(https://images.unsplash.com/photo-1511081692775-05d0f180a065?w=300&q=70&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=300&q=70&auto=format&fit=crop)"></i></div><div class="mini-lines"><u style="width:70%"></u><u style="width:90%"></u><u style="width:55%"></u></div></div></div></div>
+          <div class="laptop"><div class="screen"><div class="mini" style="--acc:#c4743c"><div class="mini-scroll"><div class="mini-nav"><b>Kafè Lumi</b><span>About · Menu · Visit</span></div><div class="mini-hero" style="background-image:url(assets/img/cafe-1600.webp)"><h4>Coffee &amp; slow mornings</h4><span class="pill">Book now</span></div><div class="mini-body"><i style="background-image:url(assets/img/bar-700.webp)"></i><i style="background-image:url(assets/img/room-700.webp)"></i><i style="background-image:url(assets/img/cafe-700.webp)"></i></div><div class="mini-lines"><u style="width:70%"></u><u style="width:90%"></u><u style="width:55%"></u></div></div></div></div><div class="base"></div></div>
+          <div class="phone"><div class="mini" style="--acc:#c4743c"><div class="mini-scroll"><div class="mini-nav"><b>Kafè Lumi</b><span>Menu</span></div><div class="mini-hero" style="background-image:url(assets/img/cafe-700.webp)"><h4>Coffee &amp; slow mornings</h4><span class="pill">Book now</span></div><div class="mini-body"><i style="background-image:url(assets/img/bar-700.webp)"></i><i style="background-image:url(assets/img/room-700.webp)"></i></div><div class="mini-lines"><u style="width:70%"></u><u style="width:90%"></u><u style="width:55%"></u></div></div></div></div>
         </div>
-        <div class="project-meta"><div><span class="label" style="margin-bottom:8px">Café · Valletta</span><h3>Kafè Lumi</h3><p>Menu, opening hours, map and a one-tap WhatsApp order button.</p></div><div class="tags"><span>Menu</span><span>Google Maps</span><span>WhatsApp</span></div></div>
+        <div class="project-meta"><div><span class="label" style="margin-bottom:8px">Café · Valletta</span><h3>Kafè Lumi</h3><p>Menu, opening hours, map and a one-tap WhatsApp order button.</p><a class="btn small openit" draggable="false" href="concepts/kafe-lumi/">Try a working version →</a></div><div class="tags"><span>Menu</span><span>Google Maps</span><span>WhatsApp</span></div></div>
       </article>
       <article class="project">
         <div class="project-stage">
-          <div class="laptop"><div class="screen"><div class="mini" style="--acc:#1f1f1f"><div class="mini-scroll"><div class="mini-nav"><b>Fade &amp; Co.</b><span>About · Menu · Visit</span></div><div class="mini-hero" style="background-image:url(https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=900&q=70&auto=format&fit=crop)"><h4>Sharp cuts. No waiting.</h4><span class="pill">Book now</span></div><div class="mini-body"><i style="background-image:url(https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=300&q=70&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=300&q=70&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=300&q=70&auto=format&fit=crop)"></i></div><div class="mini-lines"><u style="width:70%"></u><u style="width:90%"></u><u style="width:55%"></u></div></div></div></div><div class="base"></div></div>
-          <div class="phone"><div class="mini" style="--acc:#1f1f1f"><div class="mini-scroll"><div class="mini-nav"><b>Fade &amp; Co.</b><span>Menu</span></div><div class="mini-hero" style="background-image:url(https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=500&q=70&auto=format&fit=crop)"><h4>Sharp cuts. No waiting.</h4><span class="pill">Book now</span></div><div class="mini-body"><i style="background-image:url(https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=300&q=70&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=300&q=70&auto=format&fit=crop)"></i></div><div class="mini-lines"><u style="width:70%"></u><u style="width:90%"></u><u style="width:55%"></u></div></div></div></div>
+          <div class="laptop"><div class="screen"><div class="mini" style="--acc:#1f1f1f"><div class="mini-scroll"><div class="mini-nav"><b>Fade &amp; Co.</b><span>About · Menu · Visit</span></div><div class="mini-hero" style="background-image:url(assets/img/barber-1600.webp)"><h4>Sharp cuts. No waiting.</h4><span class="pill">Book now</span></div><div class="mini-body"><i style="background-image:url(assets/img/shave-700.webp)"></i><i style="background-image:url(assets/img/barber-700.webp)"></i><i style="background-image:url(assets/img/shave-700.webp)"></i></div><div class="mini-lines"><u style="width:70%"></u><u style="width:90%"></u><u style="width:55%"></u></div></div></div></div><div class="base"></div></div>
+          <div class="phone"><div class="mini" style="--acc:#1f1f1f"><div class="mini-scroll"><div class="mini-nav"><b>Fade &amp; Co.</b><span>Menu</span></div><div class="mini-hero" style="background-image:url(assets/img/barber-700.webp)"><h4>Sharp cuts. No waiting.</h4><span class="pill">Book now</span></div><div class="mini-body"><i style="background-image:url(assets/img/shave-700.webp)"></i><i style="background-image:url(assets/img/barber-700.webp)"></i></div><div class="mini-lines"><u style="width:70%"></u><u style="width:90%"></u><u style="width:55%"></u></div></div></div></div>
         </div>
-        <div class="project-meta"><div><span class="label" style="margin-bottom:8px">Barber · Sliema</span><h3>Fade &amp; Co.</h3><p>Prices, gallery of cuts and online booking that fills the chair.</p></div><div class="tags"><span>Booking</span><span>Price list</span><span>Gallery</span></div></div>
+        <div class="project-meta"><div><span class="label" style="margin-bottom:8px">Barber · Sliema</span><h3>Fade &amp; Co.</h3><p>Prices, gallery of cuts and online booking that fills the chair.</p><a class="btn small openit" draggable="false" href="concepts/fade-and-co/">Try a working version →</a></div><div class="tags"><span>Booking</span><span>Price list</span><span>Gallery</span></div></div>
       </article>
       <article class="project">
         <div class="project-stage">
-          <div class="laptop"><div class="screen"><div class="mini" style="--acc:#b5577a"><div class="mini-scroll"><div class="mini-nav"><b>Studio Rosa</b><span>About · Menu · Visit</span></div><div class="mini-hero" style="background-image:url(https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=900&q=70&auto=format&fit=crop)"><h4>Colour, cut &amp; care</h4><span class="pill">Book now</span></div><div class="mini-body"><i style="background-image:url(https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=300&q=70&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=300&q=70&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=300&q=70&auto=format&fit=crop)"></i></div><div class="mini-lines"><u style="width:70%"></u><u style="width:90%"></u><u style="width:55%"></u></div></div></div></div><div class="base"></div></div>
-          <div class="phone"><div class="mini" style="--acc:#b5577a"><div class="mini-scroll"><div class="mini-nav"><b>Studio Rosa</b><span>Menu</span></div><div class="mini-hero" style="background-image:url(https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=500&q=70&auto=format&fit=crop)"><h4>Colour, cut &amp; care</h4><span class="pill">Book now</span></div><div class="mini-body"><i style="background-image:url(https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=300&q=70&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=300&q=70&auto=format&fit=crop)"></i></div><div class="mini-lines"><u style="width:70%"></u><u style="width:90%"></u><u style="width:55%"></u></div></div></div></div>
+          <div class="laptop"><div class="screen"><div class="mini" style="--acc:#b5577a"><div class="mini-scroll"><div class="mini-nav"><b>Studio Rosa</b><span>About · Menu · Visit</span></div><div class="mini-hero" style="background-image:url(assets/img/hair-1600.webp)"><h4>Colour, cut &amp; care</h4><span class="pill">Book now</span></div><div class="mini-body"><i style="background-image:url(assets/img/salon-700.webp)"></i><i style="background-image:url(assets/img/hair-700.webp)"></i><i style="background-image:url(assets/img/salon-700.webp)"></i></div><div class="mini-lines"><u style="width:70%"></u><u style="width:90%"></u><u style="width:55%"></u></div></div></div></div><div class="base"></div></div>
+          <div class="phone"><div class="mini" style="--acc:#b5577a"><div class="mini-scroll"><div class="mini-nav"><b>Studio Rosa</b><span>Menu</span></div><div class="mini-hero" style="background-image:url(assets/img/hair-700.webp)"><h4>Colour, cut &amp; care</h4><span class="pill">Book now</span></div><div class="mini-body"><i style="background-image:url(assets/img/salon-700.webp)"></i><i style="background-image:url(assets/img/hair-700.webp)"></i></div><div class="mini-lines"><u style="width:70%"></u><u style="width:90%"></u><u style="width:55%"></u></div></div></div></div>
         </div>
-        <div class="project-meta"><div><span class="label" style="margin-bottom:8px">Hair salon · Milan</span><h3>Studio Rosa</h3><p>Italian and English versions, team profiles and Instagram feed.</p></div><div class="tags"><span>Bilingual</span><span>Team</span><span>Instagram</span></div></div>
+        <div class="project-meta"><div><span class="label" style="margin-bottom:8px">Hair salon · Milan</span><h3>Studio Rosa</h3><p>Italian and English versions, team profiles and Instagram feed.</p><a class="btn small openit" draggable="false" href="concepts/studio-rosa/">Try a working version →</a></div><div class="tags"><span>Bilingual</span><span>Team</span><span>Instagram</span></div></div>
       </article>
       <article class="project">
         <div class="project-stage">
-          <div class="laptop"><div class="screen"><div class="mini" style="--acc:#6d5b47"><div class="mini-scroll"><div class="mini-nav"><b>Atelier Nove</b><span>About · Menu · Visit</span></div><div class="mini-hero" style="background-image:url(https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=900&q=70&auto=format&fit=crop)"><h4>New season, new pieces</h4><span class="pill">Book now</span></div><div class="mini-body"><i style="background-image:url(https://images.unsplash.com/photo-1555529771-835f59fc5efe?w=300&q=70&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=300&q=70&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1555529771-835f59fc5efe?w=300&q=70&auto=format&fit=crop)"></i></div><div class="mini-lines"><u style="width:70%"></u><u style="width:90%"></u><u style="width:55%"></u></div></div></div></div><div class="base"></div></div>
-          <div class="phone"><div class="mini" style="--acc:#6d5b47"><div class="mini-scroll"><div class="mini-nav"><b>Atelier Nove</b><span>Menu</span></div><div class="mini-hero" style="background-image:url(https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=500&q=70&auto=format&fit=crop)"><h4>New season, new pieces</h4><span class="pill">Book now</span></div><div class="mini-body"><i style="background-image:url(https://images.unsplash.com/photo-1555529771-835f59fc5efe?w=300&q=70&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=300&q=70&auto=format&fit=crop)"></i></div><div class="mini-lines"><u style="width:70%"></u><u style="width:90%"></u><u style="width:55%"></u></div></div></div></div>
+          <div class="laptop"><div class="screen"><div class="mini" style="--acc:#6d5b47"><div class="mini-scroll"><div class="mini-nav"><b>Atelier Nove</b><span>About · Menu · Visit</span></div><div class="mini-hero" style="background-image:url(assets/img/shop-1600.webp)"><h4>New season, new pieces</h4><span class="pill">Book now</span></div><div class="mini-body"><i style="background-image:url(assets/img/rail-700.webp)"></i><i style="background-image:url(assets/img/shop-700.webp)"></i><i style="background-image:url(assets/img/rail-700.webp)"></i></div><div class="mini-lines"><u style="width:70%"></u><u style="width:90%"></u><u style="width:55%"></u></div></div></div></div><div class="base"></div></div>
+          <div class="phone"><div class="mini" style="--acc:#6d5b47"><div class="mini-scroll"><div class="mini-nav"><b>Atelier Nove</b><span>Menu</span></div><div class="mini-hero" style="background-image:url(assets/img/shop-700.webp)"><h4>New season, new pieces</h4><span class="pill">Book now</span></div><div class="mini-body"><i style="background-image:url(assets/img/rail-700.webp)"></i><i style="background-image:url(assets/img/shop-700.webp)"></i></div><div class="mini-lines"><u style="width:70%"></u><u style="width:90%"></u><u style="width:55%"></u></div></div></div></div>
         </div>
-        <div class="project-meta"><div><span class="label" style="margin-bottom:8px">Boutique · Rome</span><h3>Atelier Nove</h3><p>Lookbook, store location and a direct line to message about stock.</p></div><div class="tags"><span>Lookbook</span><span>Location</span><span>Contact</span></div></div>
+        <div class="project-meta"><div><span class="label" style="margin-bottom:8px">Boutique · Rome</span><h3>Atelier Nove</h3><p>Lookbook, store location and a direct line to message about stock.</p><a class="btn small openit" draggable="false" href="concepts/atelier-nove/">Try a working version →</a></div><div class="tags"><span>Lookbook</span><span>Location</span><span>Contact</span></div></div>
       </article>
     </div>
     <div class="work-controls"><button class="wbtn" id="workprev" aria-label="Previous design">←</button><div class="work-dots" id="workdots"></div><div class="work-progress"><i id="workbar"></i></div><button class="wbtn" id="worknext" aria-label="Next design">→</button></div>
@@ -818,7 +822,7 @@ html.lenis,html.lenis body{height:auto}
 
 <section id="band">
   <div class="band" id="bandbox">
-    <img src="https://images.unsplash.com/photo-1603287208750-496eec1bd190?w=1800&q=70&auto=format&fit=crop" alt="People walking along the seafront" loading="lazy" id="bandimg">
+    <img src="assets/img/sea-1600.webp" alt="People walking along the seafront" loading="lazy" id="bandimg">
     <div class="band-clock"><small>Your site, right now</small><span id="clock">02:00</span></div>
     <div class="band-copy">
       <h2 class="split">Your customers are searching. Even at 2AM.</h2>
@@ -896,20 +900,21 @@ html.lenis,html.lenis body{height:auto}
           <a class="mail" href="mailto:info.2amweb@gmail.com">info.2amweb@gmail.com</a>
         </div>
         <form id="form">
-          <input name="name" placeholder="Your name" required autocomplete="name">
-          <input name="email" type="email" placeholder="Your email" required autocomplete="email">
-          <input name="business" placeholder="Business name" required>
+          <input name="name" placeholder="Your name" aria-label="Your name" required autocomplete="name">
+          <input name="email" type="email" placeholder="Your email" aria-label="Your email" required autocomplete="email">
+          <input name="business" placeholder="Business name" aria-label="Business name" required>
           <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
           <select name="type" aria-label="Type of business">
             <option value="">Type of business</option>
             <option>Café / Restaurant</option><option>Salon / Barber</option><option>Shop / Boutique</option>
             <option>Trades / Services</option><option>Accommodation</option><option>Other</option>
           </select>
-          <textarea name="message" placeholder="What do you need?"></textarea>
+          <textarea name="message" placeholder="What do you need?" aria-label="What do you need?"></textarea>
           <button class="btn magnetic" type="submit" style="align-self:flex-start">Send message →</button>
-          <span class="form-note">We usually reply within a day.</span>
+          <p id="formfail" role="alert" hidden style="color:#ffc9d2">That didn’t send. Your text is still here: try again, or email <a href="mailto:info.2amweb@gmail.com" style="text-decoration:underline">info.2amweb@gmail.com</a>.</p>
+          <span class="form-note">We usually reply within a day. <a href="privacy/" style="text-decoration:underline">Privacy</a></span>
         </form>
-        <div class="form-done" id="formdone" hidden>
+        <div class="form-done" role="status" id="formdone" hidden>
           <div class="tick">✓</div>
           <h3>Thanks!</h3>
           <p>Your message has been submitted. We'll get back to you within a day.</p>
@@ -923,14 +928,14 @@ html.lenis,html.lenis body{height:auto}
 <footer>
   <div class="wrap">
     <span>© <span id="yr"></span> 2AM. Web design studio in Malta for small businesses in Malta, Italy &amp; Europe.</span>
-    <span>Malta · Italy · Europe · Photos: <a href="https://unsplash.com" style="text-decoration:underline">Unsplash</a></span>
+    <span>Malta · Italy · Europe · Photos: <a href="https://unsplash.com" style="text-decoration:underline">Unsplash</a> · <a href="privacy/" style="text-decoration:underline">Privacy</a></span>
   </div>
   <svg class="foot-mono" viewBox="-10 -10 644 545" aria-hidden="true"><path id="footpath" d="M432 53L423 41L413 32L402 23L391 16L372 7L359 3L345 1L332 0L318 1L298 5L285 10L272 16L255 27L245 36L236 46L226 61L216 47L207 37L197 28L186 20L174 13L162 8L149 4L135 2L122 1L108 2L94 4L81 8L69 13L57 20L41 32L31 42L22 53L12 70L5 89L2 102L0 123L0 210L34 210L34 123L35 108L39 94L43 85L47 76L56 65L63 58L75 49L88 42L97 39L107 37L122 35L136 37L146 39L155 42L168 49L176 54L183 61L190 68L196 76L202 89L206 99L208 113L209 123L209 274L0 274L0 514L193 514L193 480L34 480L34 308L209 308L209 403L210 416L212 430L218 449L228 468L240 484L250 494L266 506L285 516L304 522L318 524L332 525L345 524L359 522L378 516L397 506L413 494L423 484L431 473L442 455L449 436L453 416L454 403L454 102L454 94L456 87L459 76L464 66L471 57L480 49L489 42L500 38L511 35L522 34L533 35L544 38L555 42L564 49L573 57L580 66L585 76L588 87L590 94L590 102L590 497L624 497L624 102L623 90L621 79L616 63L608 48L602 38L594 30L581 19L571 13L556 6L539 1L528 0L516 0L499 2L488 6L473 13L463 19L450 30L439 43L432 53ZM244 108L246 98L250 89L254 80L259 72L269 60L276 54L284 48L293 43L302 39L317 36L327 34L336 34L346 36L361 39L370 43L379 48L390 57L397 64L404 72L409 80L413 89L418 103L419 113L420 123L420 223L243 223L243 123L244 108ZM420 257L420 407L419 417L417 427L413 436L406 449L401 458L394 465L383 475L374 480L365 484L351 489L336 491L327 491L317 490L307 487L298 484L284 477L276 472L269 465L262 458L257 449L250 436L246 427L244 417L243 402L243 257L420 257Z"/></svg>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/js/gsap.min.js"></script>
+<script src="assets/js/ScrollTrigger.min.js"></script>
+<script src="assets/js/lenis.min.js"></script>
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1128,7 +1133,7 @@ addEventListener('scroll', () => {
   bar.style.width = (scrollY / (document.documentElement.scrollHeight - innerHeight) * 100) + '%';
 }, { passive: true });
 const links = document.getElementById('navlinks');
-document.getElementById('burger').onclick = () => links.classList.toggle('open');
+document.getElementById('burger').onclick = e => e.currentTarget.setAttribute('aria-expanded', links.classList.toggle('open'));
 links.querySelectorAll('a').forEach(a => a.onclick = () => links.classList.remove('open'));
 
 // reveal
@@ -1188,7 +1193,7 @@ if (fine) {
 }
 
 // form -> email via Web3Forms (shows "Submitted" immediately, sends in background)
-const form = document.getElementById('form'), done = document.getElementById('formdone');
+const fail = document.getElementById('formfail'), form = document.getElementById('form'), done = document.getElementById('formdone');
 form.addEventListener('submit', e => {
   e.preventDefault();
   if (form._honey.value) return;
@@ -1201,16 +1206,15 @@ form.addEventListener('submit', e => {
     Name: f.get('name'), Email: f.get('email'), Business: f.get('business'),
     'Type of business': f.get('type') || '-', Message: f.get('message') || '-'
   };
-  form.reset(); form.hidden = true; done.hidden = false;
+  const sb = form.querySelector('[type=submit]'); if (sb.disabled) return; sb.disabled = true; sb.textContent = 'Sending…'; fail.hidden = true;
   done.querySelector('h3').textContent = `Thanks, ${String(payload.Name).split(' ')[0]}!`;
   fetch('https://api.web3forms.com/submit', {
     method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-    body: JSON.stringify(payload), keepalive: true
+    body: JSON.stringify(payload), signal: AbortSignal.timeout(20000)
   })
-    .then(r => r.json().then(j => { if (!r.ok || !j.success) throw 0; }))
-    .catch(() => {
-      done.querySelector('p').innerHTML = 'Your message may not have gone through. Please email us at <a href="mailto:info.2amweb@gmail.com" style="text-decoration:underline">info.2amweb@gmail.com</a>.';
-    });
+    .then(r => r.json().then(j => { if (!r.ok || !j.success) throw 0; form.reset(); form.hidden = true; done.hidden = false; }))
+    .catch(() => { fail.hidden = false; })
+    .finally(() => { sb.disabled = false; sb.textContent = 'Send message →'; });
 });
 document.getElementById('another').onclick = () => { done.hidden = true; form.hidden = false; };
 </script>
@@ -1219,5 +1223,6 @@ document.getElementById('another').onclick = () => { done.hidden = true; form.hi
 function u(){var h=window.innerHeight,t=Math.min(1,Math.max(0,(window.scrollY-h*0.9)/(h*0.9)));v.style.setProperty('--veil',(0.12+t*0.5).toFixed(3));}
 u();addEventListener('scroll',u,{passive:true});addEventListener('resize',u);})();
 </script>
+<script type="module" src="assets/js/velvet.js"></script>
 </body>
 </html>
