@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<base href="/">
+<title>Web Design Malta for Small Businesses | 2AM</title>
+<meta name="description" content="Two-person web design studio in Malta. Mobile-friendly websites for cafés, restaurants, salons and shops, with domain and hosting handled for you.">
+<link rel="canonical" href="https://2amweb.eu/web-design-malta/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Web Design Malta for Small Businesses | 2AM">
+<meta property="og:description" content="Mobile-friendly websites for cafés, restaurants, salons and shops in Malta and Gozo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://2amweb.eu/web-design-malta/">
+<meta property="og:image" content="https://2amweb.eu/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2AM web design studio: websites that keep working while you sleep">
+<meta property="og:site_name" content="2AM">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://2amweb.eu/assets/og.jpg">
+<meta name="theme-color" content="#07061a">
+<link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+/* shared with the homepage */
+:root{
+  --bg:#07061a; --bg2:#0e0b2c; --velvet:#2b1d86; --violet:#5a42e6; --lilac:#b4a6ff;
+  --silver:#e6e6ee; --muted:#a49cb8; --line:rgba(180,166,255,.16); --card:rgba(255,255,255,.035);
+  --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--silver);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--violet);color:#fff}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+/* grain overlay */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(7,6,26,.65);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;color:#e4e4ec}.logo .mono{height:30px;width:auto;filter:drop-shadow(0 0 10px rgba(180,166,255,.35))}
+.navlinks{display:flex;gap:34px;font-size:.92rem;color:var(--muted)}
+.navlinks a{position:relative;transition:color .3s}
+.navlinks a:hover{color:var(--silver)}
+.navlinks a::after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:0;background:var(--lilac);transition:width .3s}
+.navlinks a:hover::after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:500;font-size:.95rem;
+  background:linear-gradient(135deg,var(--violet),#3b25b0);color:#fff;border:1px solid rgba(255,255,255,.15);
+  box-shadow:0 10px 40px -10px rgba(90,66,230,.7);transition:transform .25s,box-shadow .3s;cursor:pointer;will-change:transform}
+.btn:hover{box-shadow:0 14px 50px -8px rgba(90,66,230,.95)}
+.btn.ghost{background:transparent;box-shadow:none;border-color:var(--line);color:var(--silver)}
+.btn.ghost:hover{border-color:var(--lilac)}
+.btn.small{padding:10px 20px;font-size:.88rem}
+.burger{display:none;background:none;border:0;color:var(--silver);font-size:1.6rem;cursor:pointer}
+.v-ctas{display:flex;gap:14px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+.vbtn{display:inline-flex;align-items:center;padding:14px 26px;border-radius:999px;font-weight:500;font-size:.95rem;transition:background .3s,color .3s,border-color .3s,transform .25s;will-change:transform}
+.vbtn.solid{background:#ecebf3;color:#1b1360}
+.vbtn.solid:hover{background:#fff}
+.vbtn.line{border:1px solid rgba(236,235,243,.4);color:#ecebf3}
+.vbtn.line:hover{border-color:#ecebf3;background:rgba(236,235,243,.08)}
+html{background:var(--bg)}
+body{background:transparent}
+.site-velvet{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.site-velvet .sv-img{position:absolute;inset:-6%;background:#1b1360 url(assets/velvet-full.jpg) center/cover;animation:drift 28s ease-in-out infinite alternate;will-change:transform}
+.site-velvet .sv-veil{position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(10,7,40,.7),rgba(10,7,40,0) 22%,rgba(10,7,40,0) 78%,rgba(10,7,40,.7)),
+  rgba(8,6,30,var(--veil,.12));transition:background-color .2s linear}
+:root{--card:rgba(12,9,38,.55)}
+/* faq */
+.faq{max-width:820px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--line);padding:26px 0}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;font-family:"Space Grotesk";font-size:1.2rem;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pm{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .35s,background .3s}
+.faq details[open] summary .pm{transform:rotate(45deg);background:var(--violet)}
+.faq details p{color:var(--muted);margin-top:14px;max-width:65ch}
+/* contact */
+#contact{padding-bottom:90px}
+.contact-box{position:relative;border-radius:34px;padding:80px 60px;overflow:hidden;border:1px solid var(--line);
+  background:radial-gradient(circle at 15% 20%,rgba(90,66,230,.45),transparent 50%),radial-gradient(circle at 90% 90%,rgba(43,29,134,.8),transparent 55%),rgba(10,8,34,.6)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;position:relative;z-index:1}
+.contact-grid h2{font-size:clamp(2.2rem,4.6vw,3.8rem);font-weight:600;margin-bottom:20px}
+.contact-grid p{color:var(--muted)}
+.mail{display:inline-block;margin-top:28px;font-family:"Space Grotesk";font-size:1.2rem;border-bottom:1px solid var(--lilac);padding-bottom:4px}
+form{display:flex;flex-direction:column;gap:14px}
+input,textarea,select{width:100%;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(7,6,26,.55);color:var(--silver);font:inherit;outline:none;transition:border-color .3s,box-shadow .3s}
+input:focus,textarea:focus,select:focus{border-color:var(--lilac);box-shadow:0 0 0 4px rgba(180,166,255,.12)}
+textarea{min-height:120px;resize:vertical}
+select option{background:var(--bg2)}
+.form-note{font-size:.82rem;color:var(--muted)}
+.form-done{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;padding:30px;border:1px solid var(--line);border-radius:22px;background:rgba(7,6,26,.55);animation:pop .6s cubic-bezier(.2,.8,.2,1)}
+.form-done[hidden],form[hidden]{display:none}
+.contact-grid .form-done{grid-area:1/2}
+@media (max-width:980px){.contact-grid .form-done{grid-area:auto}}
+.form-done .tick{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;color:#fff;background:linear-gradient(135deg,var(--violet),#3b25b0);box-shadow:0 0 40px rgba(90,66,230,.7)}
+.form-done h3{font-size:1.7rem}
+.form-done p{color:var(--muted)}
+@keyframes pop{from{opacity:0;transform:scale(.92)}}
+
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.project-stage{position:relative;height:min(52vw,520px)}
+.laptop{position:absolute;left:0;top:0;width:86%;}
+.laptop .screen{position:relative;aspect-ratio:16/10;border-radius:14px 14px 4px 4px;background:#0c0c14;padding:1.2%;border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(0,0,0,.6) inset}
+.laptop .base{height:14px;margin:0 -6%;border-radius:0 0 16px 16px;background:linear-gradient(180deg,#3a3a46,#17171e);position:relative}
+.laptop .base::after{content:"";position:absolute;left:50%;top:0;width:16%;height:6px;transform:translateX(-50%);border-radius:0 0 8px 8px;background:#0c0c14}
+.phone{position:absolute;right:0;bottom:-4%;width:24%;aspect-ratio:9/19;border-radius:28px;background:#0c0c14;padding:7px;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 70px -20px rgba(0,0,0,.85)}
+.phone::before{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:30%;height:10px;border-radius:10px;background:#000;z-index:3}
+.mini{position:relative;width:100%;height:100%;overflow:hidden;border-radius:8px;background:#f5f1ea;color:#1a1a1a;font-family:Inter,sans-serif}
+.phone .mini{border-radius:22px}
+.mini-scroll{position:absolute;inset:0;will-change:transform}
+.mini-nav{display:flex;justify-content:space-between;align-items:center;padding:3.2% 5%;font-size:clamp(7px,.9vw,12px);position:absolute;inset:0 0 auto 0;z-index:2;color:#fff}
+.mini-nav b{font-family:"Space Grotesk";font-size:1.35em;letter-spacing:-.02em}
+.mini-nav span{opacity:.85}
+.mini-hero{position:relative;height:62%;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:flex-end;padding:6% 5%;color:#fff}
+.mini-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.65))}
+.mini-hero *{position:relative}
+.mini-hero h4{font-family:"Space Grotesk";font-size:clamp(14px,2.6vw,36px);line-height:1;letter-spacing:-.03em;margin-bottom:4%}
+.mini-hero .pill{align-self:flex-start;font-size:clamp(7px,.8vw,11px);padding:.7em 1.4em;border-radius:99px;background:var(--acc,#c4743c);color:#fff}
+.mini-body{display:grid;grid-template-columns:repeat(3,1fr);gap:3%;padding:5%}
+.mini-body i{display:block;aspect-ratio:1;border-radius:6px;background-size:cover;background-position:center}
+.mini-lines{padding:0 5% 6%}
+.mini-lines u{display:block;height:6px;border-radius:4px;background:rgba(0,0,0,.12);margin-bottom:6px;text-decoration:none}
+.phone .mini-hero{height:58%}
+.phone .mini-hero h4{font-size:clamp(11px,1.5vw,18px)}
+.phone .mini-nav{padding:22% 8% 0;font-size:clamp(6px,.75vw,9px)}
+.phone .mini-body{grid-template-columns:1fr 1fr}
+html{overflow-x:clip}body{overflow-x:clip}
+.site-velvet canvas{position:absolute;inset:-6%;width:112%;height:112%;opacity:0;transition:opacity 1s;animation:drift 28s ease-in-out infinite alternate}
+.site-velvet canvas.on{opacity:1}
+:focus-visible{outline:2px solid var(--lilac);outline-offset:3px}
+@keyframes drift{from{transform:scale(1.04)}50%{transform:translate(60px,40px) scale(1.15)}to{transform:scale(1.12) translate(-1.5%,1%)}}
+/* this page */
+section{padding:110px 0}
+h2{font-size:clamp(2rem,4vw,3.3rem);font-weight:600;max-width:20ch;text-wrap:balance}
+.lead{color:rgba(236,235,243,.8);max-width:56ch;font-size:1.08rem;margin-top:22px}
+.lead + .lead{margin-top:14px}
+.navlinks a[href]{white-space:nowrap}
+#top{padding:150px 0 100px;min-height:100vh;display:flex;align-items:center}
+.top-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:70px;align-items:center}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(2.9rem,6.4vw,6rem);line-height:1;letter-spacing:-.015em;max-width:12ch;color:#f1f0f7;text-wrap:balance}
+.top-grid .lead{max-width:44ch;font-size:1.15rem}
+.v-ctas{justify-content:flex-start}
+.ask{width:min(300px,78vw);margin:0 auto;border-radius:42px;padding:10px;background:#0c0c14;border:1px solid rgba(255,255,255,.16);box-shadow:0 60px 110px -30px rgba(90,66,230,.6),0 30px 60px -30px #000}
+.ask-in{border-radius:33px;overflow:hidden;background:#f5f1ea;color:#231d18}
+.ask-pic{height:230px;background:url(assets/img/cafe-700.webp) center/cover;display:flex;align-items:flex-end;padding:18px 20px;position:relative;color:#fff}
+.ask-pic::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.65))}
+.ask-pic b{position:relative;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:2rem;line-height:1}
+.ask-row{display:flex;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid rgba(35,29,24,.12);font-size:.88rem}
+.ask-row span:first-child{color:#6b6058}.ask-row span:last-child{font-weight:600}
+.ask-btn{margin:16px 20px 22px;padding:12px;border-radius:99px;background:#9c5526;color:#fff;text-align:center;font-size:.9rem;font-weight:600}
+.who{margin-top:56px;list-style:none;border-top:1px solid var(--line)}
+.who li{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line)}
+.who b{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.1;color:#f1f0f7}
+.who span{color:rgba(236,235,243,.78);max-width:46ch}
+.inc{display:grid;grid-template-columns:1fr 1.15fr;gap:70px;align-items:start}
+.inc ul{list-style:none;border:1px solid var(--line);border-radius:var(--radius);background:rgba(12,9,38,.7);padding:12px 32px}
+.inc li{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.inc li:last-child{border:0}
+.inc li::before{content:"✓";color:var(--lilac)}
+.how{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:60px;counter-reset:n}
+.how li{counter-increment:n;border-top:1px solid var(--lilac);padding-top:22px}
+.how li::before{content:counter(n);display:block;font-family:"Instrument Serif",Georgia,serif;font-size:3.2rem;line-height:1;color:var(--lilac);margin-bottom:22px}
+.how h3{font-size:1.25rem;font-weight:600;margin-bottom:10px}
+.how p{color:rgba(236,235,243,.78);font-size:.98rem}
+.cons{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:60px}
+.cons .project-stage{height:auto;aspect-ratio:1.55}
+.cons h3{font-size:1.6rem;font-weight:600;margin-top:34px}
+.cons p{color:rgba(236,235,243,.78);margin:6px 0 18px}
+.cons .mini-hero h4{font-size:clamp(14px,1.9vw,27px)}.cons .phone .mini-hero h4{font-size:clamp(9px,1vw,14px)}
+.cons .phone{border-radius:20px;padding:5px}.cons .phone .mini{border-radius:16px}
+.cons .phone .mini-nav{font-size:6px}
+.qa{display:grid;grid-template-columns:.7fr 1.3fr;gap:70px;align-items:start}
+.qa .faq{margin:0;max-width:none}
+.faq details:first-child{padding-top:8px}
+.faq details p,.contact-grid p,.form-note{color:rgba(236,235,243,.78)}
+.mail{overflow-wrap:anywhere}
+.cons .laptop{left:2%}.cons .laptop .base{margin:0 -2.3%}
+::placeholder{color:#b3adc6;opacity:1}
+footer .wrap a{text-decoration:underline}
+.js .rise{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rise.in{opacity:1;transform:none}
+@media (max-width:980px){
+  .top-grid,.inc,.cons,.qa,.contact-grid{grid-template-columns:1fr;gap:50px}
+  .how{grid-template-columns:1fr 1fr}
+  .cons .mini-hero h4{font-size:clamp(14px,4.4vw,34px)}.cons .phone .mini-hero h4{font-size:clamp(9px,2.2vw,18px)}
+}
+@media (max-width:720px){
+  section{padding:76px 0;scroll-margin-top:28px}
+  #top{padding:120px 0 70px;min-height:0}
+  .who li{grid-template-columns:1fr;gap:8px;padding:22px 0}
+  .how{grid-template-columns:1fr;gap:34px;margin-top:44px}
+  .inc ul{padding:6px 22px}
+  .contact-box{padding:46px 22px;border-radius:24px}
+  .navlinks{position:fixed;inset:72px 0 auto 0;flex-direction:column;gap:0;background:rgba(7,6,26,.97);padding:10px 4vw 24px;border-bottom:1px solid var(--line);transform:translateY(-130%);visibility:hidden;transition:transform .4s,visibility .4s}
+  .navlinks.open{transform:none;visibility:visible}
+  .navlinks a{padding:16px 0;border-bottom:1px solid var(--line);font-size:1.05rem}
+  .burger{display:block;padding:8px 4px}
+  nav .btn.small{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rise{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://2amweb.eu/web-design-malta/",
+   "url": "https://2amweb.eu/web-design-malta/",
+   "name": "Web Design Malta for Small Businesses | 2AM",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://2amweb.eu/#website"
+   }
+  },
+  {
+   "@type": "Service",
+   "name": "Web design in Malta for small businesses",
+   "serviceType": "Web design",
+   "url": "https://2amweb.eu/web-design-malta/",
+   "areaServed": {
+    "@type": "Country",
+    "name": "Malta"
+   },
+   "provider": {
+    "@type": "ProfessionalService",
+    "@id": "https://2amweb.eu/#business",
+    "name": "2AM",
+    "url": "https://2amweb.eu/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "2AM",
+     "item": "https://2amweb.eu/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Web design in Malta",
+     "item": "https://2amweb.eu/web-design-malta/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How much does a website cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It depends on what you need. Tell us about your business and we'll send you a clear quote before any work starts."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long does it take?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "That mostly depends on how soon we have your photos and details. We'll give you a timeline after our first chat."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "I already have a Facebook or Instagram page. Do I need a website?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Social media is great for news and photos. A website keeps the important things in one place, such as your menu, prices, hours and location, and people can see it without an account."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can you make my website in Italian too?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. We build it in English and can add an Italian version, which is handy if you get visitors from Italy."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will my business be first on Google?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nobody can honestly promise that. We build your page so Google can read it easily, and we can help connect it to Google Maps. Reviews, time and local competition matter too."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need to know anything technical?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. We handle the design, the web address and the hosting."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav id="nav"><div class="wrap">
+  <a href="/" class="logo" aria-label="2AM homepage"><svg class="mono" viewBox="0 0 624 525" aria-hidden="true"><path d="M432 53L423 41L413 32L402 23L391 16L372 7L359 3L345 1L332 0L318 1L298 5L285 10L272 16L255 27L245 36L236 46L226 61L216 47L207 37L197 28L186 20L174 13L162 8L149 4L135 2L122 1L108 2L94 4L81 8L69 13L57 20L41 32L31 42L22 53L12 70L5 89L2 102L0 123L0 210L34 210L34 123L35 108L39 94L43 85L47 76L56 65L63 58L75 49L88 42L97 39L107 37L122 35L136 37L146 39L155 42L168 49L176 54L183 61L190 68L196 76L202 89L206 99L208 113L209 123L209 274L0 274L0 514L193 514L193 480L34 480L34 308L209 308L209 403L210 416L212 430L218 449L228 468L240 484L250 494L266 506L285 516L304 522L318 524L332 525L345 524L359 522L378 516L397 506L413 494L423 484L431 473L442 455L449 436L453 416L454 403L454 102L454 94L456 87L459 76L464 66L471 57L480 49L489 42L500 38L511 35L522 34L533 35L544 38L555 42L564 49L573 57L580 66L585 76L588 87L590 94L590 102L590 497L624 497L624 102L623 90L621 79L616 63L608 48L602 38L594 30L581 19L571 13L556 6L539 1L528 0L516 0L499 2L488 6L473 13L463 19L450 30L439 43L432 53ZM244 108L246 98L250 89L254 80L259 72L269 60L276 54L284 48L293 43L302 39L317 36L327 34L336 34L346 36L361 39L370 43L379 48L390 57L397 64L404 72L409 80L413 89L418 103L419 113L420 123L420 223L243 223L243 123L244 108ZM420 257L420 407L419 417L417 427L413 436L406 449L401 458L394 465L383 475L374 480L365 484L351 489L336 491L327 491L317 490L307 487L298 484L284 477L276 472L269 465L262 458L257 449L250 436L246 427L244 417L243 402L243 257L420 257Z" fill="currentColor" fill-rule="evenodd"/></svg></a>
+  <div class="navlinks" id="navlinks">
+    <a href="/web-design-malta/#who">Who it's for</a>
+    <a href="/web-design-malta/#included">What's included</a>
+    <a href="/web-design-malta/#how">How it works</a>
+    <a href="/web-design-malta/#questions">Questions</a>
+    <a href="/web-design-malta/#contact">Contact</a>
+  </div>
+  <a href="/web-design-malta/#contact" class="btn small">Get a quote</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+</div></nav>
+<div class="site-velvet" aria-hidden="true"><div class="sv-img"></div><canvas id="velvet"></canvas><div class="sv-veil" style="--veil:.3"></div></div>
+
+<main>
+<section id="top"><div class="wrap top-grid">
+  <div>
+    <h1>Web design in Malta for small businesses</h1>
+    <p class="lead">We're 2AM, a two-person studio based in Malta. We design and build websites for local businesses that want to look good online and be easy to contact.</p>
+    <div class="v-ctas">
+      <a href="/web-design-malta/#contact" class="vbtn solid">Get a quote</a>
+      <a href="/web-design-malta/#designs" class="vbtn line">See our designs</a>
+    </div>
+  </div>
+  <div class="ask" aria-hidden="true"><div class="ask-in">
+    <div class="ask-pic"><b>Kafè Lumi</b></div>
+    <div class="ask-row"><span>Open now?</span><span>Until 22:00</span></div>
+    <div class="ask-row"><span>Menu</span><span>See prices</span></div>
+    <div class="ask-row"><span>Where?</span><span>Valletta</span></div>
+    <div class="ask-btn">Book a table</div>
+  </div></div>
+</div></section>
+
+<section id="why"><div class="wrap rise">
+  <h2>Your customers look you up first</h2>
+  <p class="lead">A tourist in Valletta wants somewhere to eat tonight. Someone in Sliema needs a haircut on Saturday. They take out their phone and check the menu, the prices, the opening hours and how to get there.</p>
+  <p class="lead">If they can't find those things, they may choose somewhere else. We build you one clear page that answers their questions, even while you're closed.</p>
+</div></section>
+
+<section id="who"><div class="wrap">
+  <h2 class="rise">Who we build for</h2>
+  <ul class="who">
+    <li class="rise"><b>Cafés, restaurants and bars</b><span>Menu, opening hours, map and a button to book or order.</span></li>
+    <li class="rise"><b>Salons and barbers</b><span>Services, prices, photos of your work and a booking button.</span></li>
+    <li class="rise"><b>Shops and boutiques</b><span>Your products, your story and how to find you.</span></li>
+    <li class="rise"><b>Guesthouses</b><span>Rooms, photos, location and a direct way to ask about dates.</span></li>
+    <li class="rise"><b>Trades and services</b><span>What you do, where you work and a button to call.</span></li>
+  </ul>
+  <p class="lead rise">We work with businesses across Malta and Gozo.</p>
+</div></section>
+
+<section id="included"><div class="wrap inc">
+  <div class="rise">
+    <h2>What's included</h2>
+    <p class="lead">Your page is in English, and we can add an Italian version if you'd like one. After launch, we can keep your menu, prices and photos up to date.</p>
+  </div>
+  <ul class="rise">
+    <li>A page designed for your business, not a ready-made template</li>
+    <li>A layout that works properly on phones</li>
+    <li>Buttons to call, message on WhatsApp, book or get directions</li>
+    <li>Your opening hours and a map</li>
+    <li>Your web address and hosting set up for you</li>
+    <li>The basics Google needs to find and understand your page</li>
+  </ul>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2 class="rise">How it works</h2>
+  <ol class="how">
+    <li class="rise"><h3>We talk</h3><p>You tell us about your business and what you want customers to do.</p></li>
+    <li class="rise"><h3>We design</h3><p>We send you a link so you can see your page on your own phone.</p></li>
+    <li class="rise"><h3>You tell us what to change</h3><p>We adjust the words, photos and colours with you.</p></li>
+    <li class="rise"><h3>We put it live</h3><p>Your site goes online at your own web address.</p></li>
+  </ol>
+</div></section>
+
+<section id="designs"><div class="wrap">
+  <div class="rise"><h2>See what yours could look like</h2>
+  <p class="lead">These are concept designs we made to show our style. The businesses in them aren't real clients.</p></div>
+  <div class="cons">
+    <article class="rise"><div aria-hidden="true"><div class="project-stage">
+          <div class="laptop"><div class="screen"><div class="mini" style="--acc:#c4743c"><div class="mini-scroll"><div class="mini-nav"><b>Kafè Lumi</b><span>About · Menu · Visit</span></div><div class="mini-hero" style="background-image:url(assets/img/cafe-1600.webp)"><h4>Coffee &amp; slow mornings</h4><span class="pill">Book now</span></div><div class="mini-body"><i style="background-image:url(assets/img/bar-700.webp)"></i><i style="background-image:url(assets/img/room-700.webp)"></i><i style="background-image:url(assets/img/cafe-700.webp)"></i></div><div class="mini-lines"><u style="width:70%"></u><u style="width:90%"></u><u style="width:55%"></u></div></div></div></div><div class="base"></div></div>
+          <div class="phone"><div class="mini" style="--acc:#c4743c"><div class="mini-scroll"><div class="mini-nav"><b>Kafè Lumi</b><span>Menu</span></div><div class="mini-hero" style="background-image:url(assets/img/cafe-700.webp)"><h4>Coffee &amp; slow mornings</h4><span class="pill">Book now</span></div><div class="mini-body"><i style="background-image:url(assets/img/bar-700.webp)"></i><i style="background-image:url(assets/img/room-700.webp)"></i></div><div class="mini-lines"><u style="width:70%"></u><u style="width:90%"></u><u style="width:55%"></u></div></div></div></div>
+        </div></div><h3>Kafè Lumi</h3><p>A café in Valletta</p><a class="btn small" href="concepts/kafe-lumi/">Try the Kafè Lumi design →</a></article>
+    <article class="rise"><div aria-hidden="true"><div class="project-stage">
+          <div class="laptop"><div class="screen"><div class="mini" style="--acc:#1f1f1f"><div class="mini-scroll"><div class="mini-nav"><b>Fade &amp; Co.</b><span>About · Menu · Visit</span></div><div class="mini-hero" style="background-image:url(assets/img/barber-1600.webp)"><h4>Sharp cuts. No waiting.</h4><span class="pill">Book now</span></div><div class="mini-body"><i style="background-image:url(assets/img/shave-700.webp)"></i><i style="background-image:url(assets/img/barber-700.webp)"></i><i style="background-image:url(assets/img/shave-700.webp)"></i></div><div class="mini-lines"><u style="width:70%"></u><u style="width:90%"></u><u style="width:55%"></u></div></div></div></div><div class="base"></div></div>
+          <div class="phone"><div class="mini" style="--acc:#1f1f1f"><div class="mini-scroll"><div class="mini-nav"><b>Fade &amp; Co.</b><span>Menu</span></div><div class="mini-hero" style="background-image:url(assets/img/barber-700.webp)"><h4>Sharp cuts. No waiting.</h4><span class="pill">Book now</span></div><div class="mini-body"><i style="background-image:url(assets/img/shave-700.webp)"></i><i style="background-image:url(assets/img/barber-700.webp)"></i></div><div class="mini-lines"><u style="width:70%"></u><u style="width:90%"></u><u style="width:55%"></u></div></div></div></div>
+        </div></div><h3>Fade &amp; Co.</h3><p>A barber in Sliema</p><a class="btn small" href="concepts/fade-and-co/">Try the Fade &amp; Co. design →</a></article>
+  </div>
+</div></section>
+
+<section id="questions"><div class="wrap qa">
+  <h2 class="rise">Common questions</h2>
+  <div class="faq rise">
+    <details><summary>How much does a website cost?<span class="pm" aria-hidden="true">+</span></summary><p>It depends on what you need. Tell us about your business and we'll send you a clear quote before any work starts.</p></details>
+    <details><summary>How long does it take?<span class="pm" aria-hidden="true">+</span></summary><p>That mostly depends on how soon we have your photos and details. We'll give you a timeline after our first chat.</p></details>
+    <details><summary>I already have a Facebook or Instagram page. Do I need a website?<span class="pm" aria-hidden="true">+</span></summary><p>Social media is great for news and photos. A website keeps the important things in one place, such as your menu, prices, hours and location, and people can see it without an account.</p></details>
+    <details><summary>Can you make my website in Italian too?<span class="pm" aria-hidden="true">+</span></summary><p>Yes. We build it in English and can add an Italian version, which is handy if you get visitors from Italy.</p></details>
+    <details><summary>Will my business be first on Google?<span class="pm" aria-hidden="true">+</span></summary><p>Nobody can honestly promise that. We build your page so Google can read it easily, and we can help connect it to Google Maps. Reviews, time and local competition matter too.</p></details>
+    <details><summary>Do I need to know anything technical?<span class="pm" aria-hidden="true">+</span></summary><p>No. We handle the design, the web address and the hosting.</p></details>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap"><div class="contact-box rise"><div class="contact-grid">
+  <div>
+    <h2>Tell us about your business</h2>
+    <p>Send us a few lines about what you do. We usually reply within a day with ideas and a quote.</p>
+    <a class="mail" href="mailto:info.2amweb@gmail.com">info.2amweb@gmail.com</a>
+  </div>
+<form id="form">
+          <input name="name" placeholder="Your name" aria-label="Your name" required autocomplete="name">
+          <input name="email" type="email" placeholder="Your email" aria-label="Your email" required autocomplete="email">
+          <input name="business" placeholder="Business name" aria-label="Business name" required>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+          <select name="type" aria-label="Type of business">
+            <option value="">Type of business</option>
+            <option>Café / Restaurant</option><option>Salon / Barber</option><option>Shop / Boutique</option>
+            <option>Trades / Services</option><option>Accommodation</option><option>Other</option>
+          </select>
+          <textarea name="message" placeholder="What do you need?" aria-label="What do you need?"></textarea>
+          <button class="btn" type="submit" style="align-self:flex-start">Start a project →</button>
+          <p id="formfail" role="alert" hidden style="color:#ffc9d2">That didn’t send. Your text is still here: try again, or email <a href="mailto:info.2amweb@gmail.com" style="text-decoration:underline">info.2amweb@gmail.com</a>.</p>
+          <span class="form-note"><a href="privacy/" style="text-decoration:underline">Privacy</a></span>
+        </form>
+        <div class="form-done" tabindex="-1" role="status" id="formdone" hidden>
+          <div class="tick">✓</div>
+          <h3>Thanks!</h3>
+          <p>Your message has been submitted. We'll get back to you within a day.</p>
+          <button type="button" class="btn ghost small" id="another">Send another message</button>
+        </div>
+</div></div></div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© <span id="yr">2026</span> 2AM. Web design studio in Malta.</span>
+  <span><a href="/">Homepage</a> · Photos: <a href="https://unsplash.com">Unsplash</a> · <a href="privacy/">Privacy</a></span>
+</div></footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+const nav = document.getElementById('nav'), links = document.getElementById('navlinks'), burger = document.getElementById('burger');
+const onScroll = () => nav.classList.toggle('scrolled', scrollY > 40);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+burger.onclick = () => burger.setAttribute('aria-expanded', links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { links.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }));
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.rise').forEach(el => io.observe(el));
+
+const fail = document.getElementById('formfail'), form = document.getElementById('form'), done = document.getElementById('formdone');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  if (form._honey.value) return;
+  const f = new FormData(form);
+  const payload = {
+    access_key: '5b3b94cc-21f1-4868-b488-72d643256924',
+    subject: `New website enquiry (Malta page) — ${f.get('business')}`,
+    from_name: '2AM website',
+    replyto: f.get('email'),
+    Name: f.get('name'), Email: f.get('email'), Business: f.get('business'),
+    'Type of business': f.get('type') || '-', Message: f.get('message') || '-'
+  };
+  const sb = form.querySelector('[type=submit]'); if (sb.disabled) return; sb.disabled = true; sb.textContent = 'Sending…'; fail.hidden = true;
+  done.querySelector('h3').textContent = `Thanks, ${String(payload.Name).split(' ')[0]}!`;
+  fetch('https://api.web3forms.com/submit', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(payload), signal: AbortSignal.timeout(20000)
+  })
+    .then(r => r.json().then(j => { if (!r.ok || !j.success) throw 0; form.reset(); form.hidden = true; done.hidden = false; }))
+    .catch(() => { fail.hidden = false; })
+    .finally(() => { sb.disabled = false; sb.textContent = 'Start a project →'; });
+});
+document.getElementById('another').onclick = () => { done.hidden = true; form.hidden = false; };
+</script>
+<script type="module" src="assets/js/velvet.js"></script>
+<script src="assets/js/chat.js?v=4" defer></script>
+</body>
+</html>
