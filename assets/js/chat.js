@@ -167,7 +167,7 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var text = input.value.trim(); if (!text) return;
-    input.value = ''; msg(text, 'me');
+    input.value = ''; body.querySelectorAll('.tc-q').forEach(function (q) { q.remove(); }); msg(text, 'me');
     if (lead) return leadStep(text);
     reply(topicFor(text));
   });
