@@ -16,7 +16,7 @@
       clients: "Yes, we'd love to help! We build sites for cafés, restaurants, salons, barbers, shops and other small businesses.",
       tech: "You don't need to know anything technical. We handle the design, the build, the domain and the hosting — you just tell us about your business.",
       onepage: "Most small businesses don't need a big website. One well-designed page gives customers everything they're looking for, loads quickly and is easy to keep up to date.",
-      lang: "Your site can be in English, Italian or Maltese — or more than one, for locals and tourists.",
+      lang: "We make sites in English and Italian. You can have one or both, for locals and tourists.",
       updates: "Yes — new menu, new prices, new photos? Just send them over and we'll update your site.",
       domain: "We get you online with your own domain (like yourbusiness.com) and take care of the hosting, so there's nothing for you to set up.",
       google: "Every site is set up so you show up on Google search and Maps.",
@@ -50,7 +50,7 @@
       clients: "Sì, volentieri! Creiamo siti per bar, ristoranti, saloni, barbieri, negozi e altre piccole attività.",
       tech: "Non serve sapere nulla di tecnico. Pensiamo noi a design, realizzazione, dominio e hosting: tu ci racconti la tua attività.",
       onepage: "Alla maggior parte delle piccole attività non serve un sito grande. Una pagina ben fatta dà ai clienti tutto quello che cercano, si carica in fretta ed è facile da aggiornare.",
-      lang: "Il tuo sito può essere in italiano, inglese o maltese, anche in più lingue.",
+      lang: "Creiamo siti in italiano e in inglese. Puoi scegliere una lingua o averle entrambe.",
       updates: "Sì! Nuovo menù, nuovi prezzi, nuove foto? Mandaceli e aggiorniamo il sito.",
       domain: "Ti mettiamo online con il tuo dominio (come latuaattivita.com) e pensiamo noi all'hosting: non devi configurare nulla.",
       google: "Ogni sito è configurato per comparire su Google e su Maps.",
@@ -103,6 +103,7 @@
   ];
 
   var WEAK = [
+    [/\b(languages|lingue)\b/, 'lang'],
     [/\bquanto (tempo|ci vuole|ci mette)|\bin quanto\b|\bquando (e|sara) pronto\b|\bhow (long|fast|soon|quick|quickly|many (days|weeks))\b|\bwhen (can|will|would|could)\b|\b(timeline|deadline|turnaround|timeframe|tempi)\b/, 'time'],
     [/\b(prices?|pricing|costs?|how much|cheap|expensive|discounts?|extra|free|deposit|sconto|sconti|gratis|budget|pay|payment|fees?|charge|rates?|monthly|quanto|costa|costi|costo|prezz[io]|pagare|pagamento)\b|€/, 'price'],
     [/\b(quote|contact|interested|start|book a call|preventivo|contattare|contatto|interessat[oa])\b/, 'lead'],
@@ -123,7 +124,7 @@
 
   var VOCAB = {};
   ('put online internet extra discount discounts free deposit customers clients company team shop cafe restaurant bar salon mobile phones look looks open live launch keep give sconto sconti gratis attivita a an the is are was be it its it\'s this that these there i i\'d i\'m im me my mine we our us you u your yours do does did can could will would should have has get got to for from of in on at with by and or if so what what\'s whats how when where which who why much many long fast soon quick quickly take takes make makes made making build building design work works working offer include included includes includes including feature features service services package process step steps price prices pricing cost costs cheap expensive budget pay payment payments fee fees charge rate rates month monthly year yearly per upfront day days week weeks time timeline deadline turnaround timeframe ready done finish finished start started quote contact interested call book example examples portfolio sample samples demo malta gozo italy europe germany france spain uk based located location remote remotely abroad technical tech code coding skill skills difficult hard need know anything want like one 1 single two more multiple page pages language languages english italian maltese translate translation speak update updates change changes edit maintain maintenance menu photo photos later after new domain hosting hosted url own google seo search engine engines maps show up booking bookings reservation reservations appointment appointments button buttons hi hiya hello hey yo good morning afternoon evening thanks thank ok okay great cool perfect very please just also any some all about tell business right now yes no guys euro euros € ' +
-   'quanto quanti costa costano costo costi prezzo prezzi pagare pagamento mese mensile anno tempo tempi ci vuole mette quando sara pronto pronta preventivo contattare contatto interessato interessata incluso inclusi cosa cos\'e servizi offrite come funziona lavorate lavori passi esempi italia europa dove siete avete fate posso potete puoi si tecnico tecnici difficile una un uno il lo la le gli i di da del della per con che e o in a al su non mi ti vi piu sola pagina pagine lingua lingue italiano inglese aggiornare aggiornate aggiornamenti modifica modifiche modificare cambiare dominio prenotazione prenotazioni pulsante pulsanti ciao salve bongu buongiorno buonasera grazie grazzi perfetto vorrei sapere solo anche foto nuovo nuovi nuove mio mia tuo vostro').split(' ').forEach(function (w) { VOCAB[w] = 1; });
+   'quanto quanti costa costano costo costi prezzo prezzi pagare pagamento mese mensile anno tempo tempi ci vuole mette quando sara pronto pronta preventivo contattare contatto interessato interessata incluso inclusi cosa cos\'e servizi offrite come funziona lavorate lavori passi esempi italia europa dove siete avete fate posso potete puoi si tecnico tecnici difficile una un uno il lo la le gli i di da del della per con che e o in a al su non mi ti vi piu sola pagina pagine quali quale parlate lingua lingue italiano inglese aggiornare aggiornate aggiornamenti modifica modifiche modificare cambiare dominio prenotazione prenotazioni pulsante pulsanti ciao salve bongu buongiorno buonasera grazie grazzi perfetto vorrei sapere solo anche foto nuovo nuovi nuove mio mia tuo vostro').split(' ').forEach(function (w) { VOCAB[w] = 1; });
 
   function norm(t) {
     return t.toLowerCase().replace(/[’‘`]/g, "'").normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[?!.,;:"()]+/g, ' ').replace(/\s+/g, ' ').trim();
